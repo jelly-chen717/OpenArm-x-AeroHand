@@ -1,0 +1,182 @@
+{
+  "points_sha256": "3f1c19adab850612057d2ed5696860c28de269952fff3dd8c7e96b17bd16873f",
+  "controller_tick_s": 0.04,
+  "simulation_config": {
+    "name": "openarm_aero_piano",
+    "size_m": [
+      1.24,
+      0.188,
+      0.055
+    ],
+    "center_world_m": [
+      0.67,
+      -0.02,
+      0.42
+    ],
+    "score_hover_clearance_m": 0.01,
+    "white_key_pitch_m": 0.0235,
+    "white_key_gap_m": 0.0008,
+    "first_midi": 21,
+    "key_count": 88,
+    "key_travel_m": 0.008,
+    "palm_pos_m": [
+      0.005,
+      0,
+      0.1065
+    ],
+    "palm_alignment_quat_wxyz": [
+      0.573576436351046,
+      0,
+      -0.8191520442889918,
+      0
+    ],
+    "assumptions": "88 keys A0-C8: 52 white + 36 black. Confirmed white-key center pitch 0.0235 m. Expanded case width 1.24 m; depth 0.188 m and height 0.055 m retained. Ideal contact-driven key travel; not a calibrated acoustic piano action.",
+    "thumb_rest_q_rad": {
+      "cmc_abd": 1.65244276,
+      "cmc_flex": 0.0,
+      "mcp": 0.0,
+      "ip": 0.0
+    }
+  },
+  "origin_notes": {
+    "left": "A3",
+    "right": "C4"
+  },
+  "non_score_files": [
+    "处理汇总.txt"
+  ],
+  "controller_failures": [],
+  "simulation_failures": [],
+  "scores": {
+    "唯一（G3-G4 固定双手·72 BPM·两遍）": {
+      "score": "唯一（G3-G4 固定双手·72 BPM·两遍）.txt",
+      "score_sha256": "2d0fb38ede1e8f14ec6039efadbbff655d26af841706120041030d1e4b4b2c9a",
+      "source": {
+        "arm_moves": {
+          "left": 1,
+          "right": 1
+        },
+        "finger_codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "8",
+          "x"
+        ],
+        "source_first_press_us": 4000000,
+        "source_leading_rest_us": 0,
+        "score_duration_from_first_press_us": 26666667
+      },
+      "source_notes": 128,
+      "played_notes": 128,
+      "speed": 1.0,
+      "first_wrist_targets": {
+        "left": {
+          "note": "C4",
+          "physical_key": 15,
+          "xyz_mm": [
+            269.4197031766724,
+            118.23042303716161,
+            -161.9831772985648
+          ],
+          "joints_deg": [
+            16.670852518600324,
+            -1.8506781754290362,
+            11.162266533170957,
+            87.01829025249828,
+            -19.522121817811314,
+            24.873727004225337,
+            -2.2873375051532405
+          ]
+        },
+        "right": {
+          "note": "D4",
+          "physical_key": 16,
+          "xyz_mm": [
+            265.14516983922954,
+            -141.0840616503268,
+            -172.08323496682127
+          ],
+          "joints_deg": [
+            15.127613964318254,
+            -8.126369536731703,
+            -11.923150460484024,
+            86.9911539109258,
+            9.91892280232393,
+            1.5492666231114278,
+            2.0490292168037336
+          ]
+        }
+      },
+      "wait_s": 2.0,
+      "prepare_s": 8.25,
+      "pause_times_us": [],
+      "first_attack": {
+        "time_us": 8250000,
+        "notes": [
+          {
+            "side": "left",
+            "midi": 57,
+            "note": "A3"
+          }
+        ]
+      },
+      "expected_first_attack": {
+        "time_us": 8250000,
+        "notes": [
+          {
+            "side": "left",
+            "midi": 57,
+            "note": "A3"
+          }
+        ]
+      },
+      "controller_matches": true,
+      "notes_at_unreachable_index_keys": [],
+      "skipped_notes": [],
+      "scheduled_replay": {
+        "wrist_moves": {
+          "left": 1,
+          "right": 1
+        },
+        "overlapping_notes": 0,
+        "same_hand_moves_during_hold": 0,
+        "opposite_hand_moves_during_hold": 0,
+        "incidents": [],
+        "wrong_notes": [],
+        "missing_notes": [],
+        "extra_notes": [],
+        "release_mismatches": []
+      },
+      "controller_tick_replay": {
+        "wrist_moves": {
+          "left": 1,
+          "right": 1
+        },
+        "overlapping_notes": 0,
+        "same_hand_moves_during_hold": 0,
+        "opposite_hand_moves_during_hold": 0,
+        "incidents": [],
+        "wrong_notes": [],
+        "missing_notes": [],
+        "extra_notes": [],
+        "release_mismatches": []
+      },
+      "mujoco_contacts": {
+        "passed": true,
+        "status": "COMPLETED",
+        "error": null,
+        "presses": 128,
+        "releases": 128,
+        "duration_us": 30666667,
+        "keys_released_at_end": true,
+        "wrong_notes": [],
+        "missing_notes": [],
+        "extra_notes": [],
+        "release_mismatches": []
+      }
+    }
+  },
+  "failed": []
+}

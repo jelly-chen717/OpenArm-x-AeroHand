@@ -1,0 +1,138 @@
+{
+  "scene": {
+    "name": "openarm_aero_piano",
+    "size_m": [
+      0.862,
+      0.188,
+      0.055
+    ],
+    "center_world_m": [
+      0.67,
+      -0.02,
+      0.42
+    ],
+    "score_hover_clearance_m": 0.01,
+    "white_key_pitch_m": 0.0225,
+    "white_key_gap_m": 0.0008,
+    "first_midi": 36,
+    "key_count": 61,
+    "key_travel_m": 0.008,
+    "palm_pos_m": [
+      0.005,
+      0,
+      0.1065
+    ],
+    "palm_alignment_quat_wxyz": [
+      0.573576436351046,
+      0,
+      -0.8191520442889918,
+      0
+    ],
+    "assumptions": "61 keys C2-C7: 36 white + 25 black. White-key center pitch 0.0225 m and case size 0.862 x 0.188 x 0.055 m. Ideal contact-driven key travel.",
+    "thumb_rest_q_rad": {
+      "cmc_abd": 1.65244276,
+      "cmc_flex": 0.0,
+      "mcp": 0.0,
+      "ip": 0.0
+    }
+  },
+  "scores": {
+    "小苹果": {
+      "status": "COMPLETED",
+      "duration_s": 69.904297,
+      "expected_notes": 259,
+      "actual_notes": 259,
+      "match_by_hand_and_midi": true,
+      "released": true,
+      "extra": [],
+      "missing": [],
+      "automatic_motion": true,
+      "error": null
+    },
+    "月亮代表我的心": {
+      "status": "COMPLETED",
+      "duration_s": 107.391256,
+      "expected_notes": 154,
+      "actual_notes": 154,
+      "match_by_hand_and_midi": true,
+      "released": true,
+      "extra": [],
+      "missing": [],
+      "automatic_motion": true,
+      "error": null
+    },
+    "唯一（G3-G4 固定双手·72 BPM·两遍）": {
+      "status": "COMPLETED",
+      "duration_s": 30.666667,
+      "expected_notes": 128,
+      "actual_notes": 128,
+      "match_by_hand_and_midi": true,
+      "released": true,
+      "extra": [],
+      "missing": [],
+      "automatic_motion": true,
+      "error": null
+    },
+    "槿（实琴分手·主旋律）": {
+      "status": "COMPLETED",
+      "duration_s": 236.0,
+      "expected_notes": 441,
+      "actual_notes": 441,
+      "match_by_hand_and_midi": true,
+      "released": true,
+      "extra": [],
+      "missing": [],
+      "automatic_motion": true,
+      "error": null
+    },
+    "槿（实琴分手·纯和弦）": {
+      "status": "COMPLETED",
+      "duration_s": 312.0,
+      "expected_notes": 1300,
+      "actual_notes": 1300,
+      "match_by_hand_and_midi": true,
+      "released": true,
+      "extra": [],
+      "missing": [],
+      "automatic_motion": true,
+      "error": null
+    },
+    "槿（实琴分手·副歌纯旋律）": {
+      "status": "COMPLETED",
+      "duration_s": 36.0,
+      "expected_notes": 74,
+      "actual_notes": 74,
+      "match_by_hand_and_midi": true,
+      "released": true,
+      "extra": [],
+      "missing": [],
+      "automatic_motion": true,
+      "error": null
+    },
+    "槿（60 BPM 完整钢琴版）": {
+      "status": "COMPLETED",
+      "duration_s": 312.0,
+      "expected_notes": 1469,
+      "actual_notes": 1469,
+      "match_by_hand_and_midi": true,
+      "released": true,
+      "extra": [],
+      "missing": [],
+      "automatic_motion": true,
+      "error": null
+    }
+  },
+  "config_audit": {
+    "files_identical_to_archive": 274,
+    "changed_scene_fields": [
+      "assumptions",
+      "first_midi",
+      "key_count",
+      "size_m",
+      "white_key_pitch_m"
+    ],
+    "physical_fixed_wrist_profile_identical": true,
+    "archive_entries": 388,
+    "archive_sha256": "7f945f3f2b212a95a4d3445e74ade79b63a27852f352ac9fe4c57104fa53879d"
+  }
+}

@@ -1,0 +1,13 @@
+﻿console instance 747b95ff41a543b4af9564879147db26  mode virtual  drive MIT
+WARN drive mode is MIT, expected POS_VEL
+steps from D:\桌面\open CyMon\弹钢琴\.sim-temp\probe_steps_20261129-175307.json  (5 steps)
+lift_G3_to_+10mm                   rid d078dfeeb450499aa90f348c8c6254b4 peak 16.3 deg/s
+go_1_D3_0.3s                       rid ad45c665348d466ab5210ae18b188706 peak 58.0 deg/s
+back_1_G3_0.3s                     rid 792b511db21845c1bc8ed32bf1b28fac peak 58.4 deg/s
+go_2_D3_1s                         rid d11be7c81b22496bb26837a1306f6516 peak 17.4 deg/s
+back_2_G3_1s                       rid 104da25844cf4d0ebc3978d1d9d58903 peak 17.5 deg/s
+
+--- analysis (5 steps) ---
+journal D:\桌面\open CyMon\弹钢琴\logs\openarm\monitor\virtual-747b95ff41a543b4af9564879147db26.jsonl
+report  D:\桌面\open CyMon\弹钢琴\logs\openarm\probe\20261129-175307-analysis.json
+arms still holding; press Stop in the page to disable

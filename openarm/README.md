@@ -14,9 +14,9 @@
 
 支持左右臂分别控制或双臂同步控制，输入关节角度或末端位姿，复用官方 FK/IK 与五次关节轨迹。独立控制面板和常驻仿真服务已支持 14 轴同步执行；夹爪固定。本项目不包含串口通信和真机执行代码。
 
-MuJoCo 钢琴场景可用 `skills/paino_skill/start_piano.cmd` 启动。模型为 A0–C8 的 88 键钢琴（52 白键、36 黑键），可由 Aero 模型指尖接触发声，也可触屏试音。[钢琴场景](skills/paino_skill/README.md)
+MuJoCo 钢琴场景可用 `skills/paino_skill/start_piano.cmd` 启动。当前默认 C2–C7 共 61 键（36 白键、25 黑键），白键中心距 22.5 mm。Aero 模型指尖可接触发声，也可触屏试音。[钢琴场景](skills/paino_skill/README.md)
 
-OpenArm 现场使用 C2–C7 的 61 键琴，双手食指原位为左 B3、右 C4。定位与点位数据见实机控制台说明。[实琴编号与标定表](../monitor-ui/README.md#实琴琴键与食指原位)
+OpenArm 现场使用 C2–C7 的 61 键琴，双手食指原位为左 A3、右 C4，分界在 C4。定位与点位数据见实机控制台说明。[实琴编号与标定表](../monitor-ui/README.md#实琴琴键与食指原位)
 
 MuJoCo 默认采用理想位置跟随，不做重力补偿。双击 `start_mujoco.cmd` 打开常驻仿真端，再双击 `start_controller.cmd` 用独立控制面板发送关节或末端目标，无需按空格。详见 [CONTROL.md](CONTROL.md)。旧的 CSV 回放入口仍为 `verify_simulation.cmd`，见 [SIMULATION.md](SIMULATION.md)。
 

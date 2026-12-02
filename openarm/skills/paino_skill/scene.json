@@ -1,7 +1,7 @@
 {
   "name": "openarm_aero_piano",
   "size_m": [
-    1.24,
+    0.862,
     0.188,
     0.055
   ],
@@ -11,10 +11,10 @@
     0.42
   ],
   "score_hover_clearance_m": 0.01,
-  "white_key_pitch_m": 0.0235,
+  "white_key_pitch_m": 0.0225,
   "white_key_gap_m": 0.0008,
-  "first_midi": 21,
-  "key_count": 88,
+  "first_midi": 36,
+  "key_count": 61,
   "key_travel_m": 0.008,
   "palm_pos_m": [
     0.005,
@@ -27,7 +27,7 @@
     -0.8191520442889918,
     0
   ],
-  "assumptions": "88 keys A0-C8: 52 white + 36 black. Confirmed white-key center pitch 0.0235 m. Expanded case width 1.24 m; depth 0.188 m and height 0.055 m retained. Ideal contact-driven key travel; not a calibrated acoustic piano action.",
+  "assumptions": "61 keys C2-C7: 36 white + 25 black. White-key center pitch 0.0225 m and case size 0.862 x 0.188 x 0.055 m. Ideal contact-driven key travel.",
   "thumb_rest_q_rad": {
     "cmc_abd": 1.65244276,
     "cmc_flex": 0.0,

@@ -35,7 +35,7 @@ def test_all_physical_white_keys_match_their_fixed_wrist_pose():
         "7": 42, "8": 43, "9": 44, "x": 45}
     assert [int(r["physical_white_key"]) for r in rows] == list(range(1, 37))
     assert [(anchors[s].note, anchors[s].physical_key) for s in ("left", "right")] == [("A3", 13), ("C4", 15)]
-    assert points["left"][23].xyz == (250.19, 33.6, -170.00)
+    assert points["left"][23].xyz == (250.19, 33.6, -175.00)
     assert {r["note"] for r in rows if r["status"] == "no_converged_ik"} == {"A6", "B6", "C7"}
     for side, anchor in cfg["anchors"].items():
         arm = OpenArmIK(side=side)

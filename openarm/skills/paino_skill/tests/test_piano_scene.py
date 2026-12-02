@@ -24,12 +24,12 @@ def test_pinned_hand_sources():
 def test_dimensions_and_complete_replacement(piano):
     m, d = piano.model, piano.data
     assert m.body("piano").jntnum == 0  # suspended, no falling base
-    assert np.allclose(m.geom("piano_base").size[:2]*2, [.188, 1.24])
+    assert np.allclose(m.geom("piano_base").size[:2]*2, [.188, .862])
     assert np.allclose(m.body("piano").pos, [.67, -.02, .42])
     keys = [m.joint(i).name for i in range(m.njnt) if m.joint(i).name.startswith("key_")]
-    assert len(keys) == 88
-    assert sum(n % 12 in (0,2,4,5,7,9,11) for n in range(21,109)) == 52
-    assert d.site("key_36_top").xpos[1] - d.site("key_38_top").xpos[1] == pytest.approx(.0235)
+    assert keys == [f"key_{midi}_press" for midi in range(36, 97)]
+    assert sum(key["white"] for key in piano.piano.layout) == 36
+    assert d.site("key_36_top").xpos[1] - d.site("key_38_top").xpos[1] == pytest.approx(.0225)
     for side in ("left", "right"):
         assert mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, f"openarm_{side}_hand") == -1
         assert m.body(f"aero_{side}_palm").id > 0
@@ -410,4 +410,30 @@ def test_score_fast_notes_crossed_in_one_tick_keep_order_and_duration(piano):
     assert [event['type'] for event in events] == ['on', 'off']
     assert events[1]['time_s']-events[0]['time_s'] == pytest.approx(.001)
     assert piano.score.status == 'COMPLETED'
+    reset_midpoint(piano)
+
+
+def test_fixed_wrist_score_enters_61key_scene_without_sounding_keys(piano):
+    from paino_skill.fixed_wrist import PROFILE_COMMENT
+
+    reset_midpoint(piano)
+    for side in piano.SIDES:
+        piano.joints[side][:] = piano.arms[side].home
+    piano.refresh_model()
+    clock = [0]
+    piano.score.clock = lambda: clock[0]
+    text = (f'{PROFILE_COMMENT}\nleft_arm_move(21,3)\nright_arm_move(25,3)\n'
+            'sleep(4)\nhand(D,27)\nsleep(.2)\nhand(U,27)')
+    ready = piano.score.prepare(text, 4, automatic_motion=True)
+    before = piano.piano.event_id
+    piano.score.start(ready['token'])
+    for ms in range(10, 4201, 10):
+        clock[0] = ms * 1_000_000
+        piano.advance(.01)
+    events = piano.piano.snapshot(before)['events']
+    assert sorted((event['hand'], event['midi']) for event in events if event['type'] == 'on') == [
+        ('left', 57), ('right', 62)
+    ]
+    assert piano.score.status == 'COMPLETED'
+    assert not piano.piano.pressed
     reset_midpoint(piano)

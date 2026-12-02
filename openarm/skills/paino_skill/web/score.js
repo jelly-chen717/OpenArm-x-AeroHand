@@ -4,6 +4,7 @@ window.__pianoAudio=audio;
 const labels={left:'左手',right:'右手'},chars={left:'1234',right:'789x'};
 const fingerIds={left:{pinky:'1',ring:'2',middle:'3',index:'4'},right:{index:'7',middle:'8',ring:'9',pinky:'x'}};
 let plan=null,prepared=null,notes=[],moves=[],whiteKeys=[],allKeys=[],state=null,online=false,lastSeen=0;
+let scoreRange={firstWhite:1,whiteCount:52};
 let pending=false,generation=0,owned=false,finished=false,audioOrigin=null,eventSession=null,cursor=0;
 let step=1,selected=null,songs=[],stopping=false,listVersion=0;
 const sources=new Map(),keyElements=new Map();
@@ -112,10 +113,13 @@ window.addEventListener('keydown',e=>{
 $('closeSettings').onclick=()=>$('settings').close();
 function drawKeys(){
  $('keys').replaceChildren();
+ const {whiteCount,keyCount,noteRange}=scoreRange;
+ $('keys').setAttribute('aria-label',`${noteRange} · ${keyCount} 键钢琴`);
+ for(const side of ['left','right'])$(side+'Hand').style.width=(400/whiteCount)+'%';
  let whiteIndex=0;
  for(const k of allKeys){
   if(k.white)whiteIndex++;
-  const b=document.createElement('button');b.className='key'+(k.white_key===24?' boundary':'');if(!k.white){b.classList.add('black');b.style.left=(whiteIndex/52*100-.605)+'%';}if(k.white)b.dataset.key=k.white_key;b.dataset.midi=k.midi;b.title=k.white?`白键 ${k.white_key} · ${k.note}`:k.note;b.setAttribute('aria-label',b.title);
+  const b=document.createElement('button');b.className='key'+(k.midi===60?' boundary':'');if(!k.white){b.classList.add('black');b.style.left=((whiteIndex-.29)*100/whiteCount)+'%';b.style.width=(58/whiteCount)+'%';}if(k.white)b.dataset.key=k.white_key;b.dataset.midi=k.midi;b.title=k.white?`白键 ${k.white_key} · ${k.note}`:k.note;b.setAttribute('aria-label',b.title);
   b.innerHTML=`<span class="finger"></span><span class="number">${k.white?k.white_key:""}</span><span class="note">${k.note}</span>`;
   b.onpointerdown=async e=>{if(pending||robotBusy())return;e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('preview');try{await audio.enable();if(b.classList.contains('preview'))audio.on(k.midi,.7,`preview:${k.midi}`);}catch(ex){notice(ex.message,true);}};
   const up=()=>{b.classList.remove('preview');audio.off(`preview:${k.midi}`);};b.onpointerup=up;b.onpointercancel=up;b.onlostpointercapture=up;
@@ -124,7 +128,7 @@ function drawKeys(){
 }
 function updateKeys(){
  const pressed=new Set(state?.pressed||[]);
- for(const k of whiteKeys){const b=keyElements.get(k.midi),source=sources.get(k.midi),side=source?.hand||(k.white_key<=23?'left':'right'),down=pressed.has(k.midi);b.classList.toggle('pressed-left',down&&side==='left');b.classList.toggle('pressed-right',down&&side==='right');b.querySelector('.finger').textContent=down?(fingerIds[side]?.[source?.finger]||'●'):'';}
+ for(const k of whiteKeys){const b=keyElements.get(k.midi),source=sources.get(k.midi),side=source?.hand||(k.midi<60?'left':'right'),down=pressed.has(k.midi);b.classList.toggle('pressed-left',down&&side==='left');b.classList.toggle('pressed-right',down&&side==='right');b.querySelector('.finger').textContent=down?(fingerIds[side]?.[source?.finger]||'●'):'';}
 }
 function displayTime(){
  if(!owned)return 0;
@@ -140,14 +144,15 @@ function handPosition(side,t){
 }
 function draw(){
  const t=displayTime();
- for(const side of ['left','right']){const h=handPosition(side,t),el=$(side+'Hand');el.hidden=h.pos===null;if(h.pos!==null)el.style.left=((h.pos-1)/52*100)+'%';el.classList.toggle('moving',h.moving);const held=h.preview?[]:state?.score?.held||[];[...el.children].forEach((span,i)=>span.classList.toggle('down',held.includes(chars[side][i])));$(side+'State').textContent=h.pos===null?`${labels[side]}：未定位`:h.preview?`${labels[side]}：待定位至 ${h.target}–${h.target+3}`:h.moving?`${labels[side]}：移动至 ${h.target}–${h.target+3}`:`${labels[side]}：${Math.round(h.pos)}–${Math.round(h.pos)+3} · ${held.filter(c=>chars[side].includes(c)).join('')||'手指抬起'}`;}
+ const {firstWhite,whiteCount}=scoreRange;
+ for(const side of ['left','right']){const h=handPosition(side,t),el=$(side+'Hand');el.hidden=h.pos===null;if(h.pos!==null)el.style.left=((h.pos-firstWhite)/whiteCount*100)+'%';el.classList.toggle('moving',h.moving);const held=h.preview?[]:state?.score?.held||[];[...el.children].forEach((span,i)=>span.classList.toggle('down',held.includes(chars[side][i])));$(side+'State').textContent=h.pos===null?`${labels[side]}：未定位`:h.preview?`${labels[side]}：待定位至 ${h.target}–${h.target+3}`:h.moving?`${labels[side]}：移动至 ${h.target}–${h.target+3}`:`${labels[side]}：${Math.round(h.pos)}–${Math.round(h.pos)+3} · ${held.filter(c=>chars[side].includes(c)).join('')||'手指抬起'}`;}
  if(step!==2){requestAnimationFrame(draw);return;}
  const canvas=$('roll'),dpr=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth,h=185;
  if(canvas.width!==Math.round(w*dpr)||canvas.height!==h*dpr){canvas.width=Math.round(w*dpr);canvas.height=h*dpr;}
  const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.strokeStyle='#23404f';ctx.lineWidth=1;
- for(let i=0;i<=52;i++){ctx.beginPath();ctx.moveTo(i*w/52,0);ctx.lineTo(i*w/52,h);ctx.stroke();}
+ for(let i=0;i<=whiteCount;i++){ctx.beginPath();ctx.moveTo(i*w/whiteCount,0);ctx.lineTo(i*w/whiteCount,h);ctx.stroke();}
  for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(0,i*h/3);ctx.lineTo(w,i*h/3);ctx.stroke();}
- if(!running()||owned)for(const n of notes){if(n.start>t+3000000||n.end<t)continue;const bottom=Math.min(h,h-(n.start-t)/3000000*h),top=Math.max(0,h-(n.end-t)/3000000*h);if(bottom<0||top>h)continue;ctx.fillStyle=n.side==='left'?'#3aafd9':'#5dbfa5';ctx.fillRect((n.key-1)*w/52+2,top,w/52-4,Math.max(3,bottom-top));}
+ if(!running()||owned)for(const n of notes){if(n.start>t+3000000||n.end<t)continue;const bottom=Math.min(h,h-(n.start-t)/3000000*h),top=Math.max(0,h-(n.end-t)/3000000*h);if(bottom<0||top>h)continue;ctx.fillStyle=n.side==='left'?'#3aafd9':'#5dbfa5';ctx.fillRect((n.key-firstWhite)*w/whiteCount+2,top,w/whiteCount-4,Math.max(3,bottom-top));}
  ctx.fillStyle='#406d84';ctx.fillRect(0,h-2,w,2);requestAnimationFrame(draw);
 }
 async function poll(){
@@ -160,5 +165,5 @@ async function poll(){
  }catch(e){online=false;$('connection').textContent='● 仿真未连接';$('connection').classList.remove('online');audio.silenceContact();}finally{buttons();setTimeout(poll,40);}
 }
 window.addEventListener('blur',()=>{for(const b of keyElements.values()){b.classList.remove('preview');audio.off(`preview:${b.dataset.midi}`);}});
-try{const r=await request('/api/keyboard');allKeys=r.keys;whiteKeys=r.keys.filter(k=>k.white);drawKeys();}catch(e){notice(e.message,true);}
+try{const r=await request('/api/keyboard');allKeys=r.keys;whiteKeys=r.keys.filter(k=>k.white);scoreRange=r.score_range;drawKeys();}catch(e){notice(e.message,true);}
 buttons();scanSongs();poll();draw();

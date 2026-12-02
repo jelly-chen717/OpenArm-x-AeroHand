@@ -1,4 +1,5 @@
 import json
+import math
 import threading
 from urllib.error import HTTPError
 from urllib.request import Request, build_opener, ProxyHandler
@@ -14,17 +15,19 @@ from paino_skill.points import load_table
 
 def test_exported_points_match_calibration_and_fk():
     table = load_table()
-    assert len(table["rows"]) == 58
+    assert len(table["rows"]) == 29
+    assert table["calibration"]["anchor_keys"] == {"left": 13, "right": 15}
     right = OpenArmIK()
     arms = {"right": right, "left": OpenArmIK(right.xml, side="left", model=right.setup.model)}
     for side, arm in arms.items():
         center = table["calibration"]["center_q_rad"][side]
         baseline = arm.forward(center)
         rows = [r for r in table["rows"] if r["arm"] == side]
-        assert {r["offset_steps"] for r in rows} == set(range(-14,15))
+        offsets = range(-12, 2) if side == "left" else range(0, 15)
+        assert {r["offset_steps"] for r in rows} == set(offsets)
         assert next(r["q"] for r in rows if r["offset_steps"] == 0) == center
         for row in rows:
-            assert row["delta_y_m"] == pytest.approx(-row["offset_steps"]*.0235)
+            assert row["delta_y_m"] == pytest.approx(-row["offset_steps"]*.0225)
             if row["status"] != "ready":
                 assert "q" not in row
                 continue
@@ -38,11 +41,11 @@ def test_exported_points_match_calibration_and_fk():
 
 def test_regions_and_unavailable_targets():
     table = load_table()
-    for key in range(5,20):
+    for key in range(5,15):
         assert controller.key_target(table, key)[0] == "left"
-    for key in range(24,39):
+    for key in range(15,28):
         assert controller.key_target(table, key)[0] == "right"
-    for key in (1,4,20,21,22,23,39,53,True,24.0,"24"):
+    for key in (1,4,28,29,30,36,37,True,24.0,"24"):
         with pytest.raises(ValueError):
             controller.key_target(table,key)
 
@@ -70,10 +73,12 @@ def test_http_click_routing_busy_guard_and_stop(monkeypatch):
         for path in ("/","/app.js","/audio.js","/style.css","/api/table","/api/timing","/api/piano?after=0","/points.csv"):
             with opener.open(url+path,timeout=5) as response: assert response.read()
         with opener.open(url+"/api/keyboard",timeout=5) as response:
-            keys=json.load(response)["keys"]
-        assert len(keys)==88 and sum(k["white"] for k in keys)==52
-        assert keys[0]["midi"]==21 and keys[-1]["midi"]==108
-        assert next(k for k in keys if k["midi"]==60)["white_key"]==24
+            keyboard=json.load(response)
+        keys=keyboard["keys"]
+        assert len(keys)==61 and sum(k["white"] for k in keys)==36
+        assert keys[0]["midi"]==36 and keys[-1]["midi"]==96
+        assert next(k for k in keys if k["midi"]==60)["white_key"]==15
+        assert (keyboard["score_range"]["firstWhite"], keyboard["score_range"]["lastWhite"]) == (10,45)
         for midi in (21,60,108):
             with opener.open(url+f"/samples/{midi}.wav",timeout=5) as response:
                 assert response.headers.get_content_type()=="audio/wav"
@@ -84,7 +89,7 @@ def test_http_click_routing_busy_guard_and_stop(monkeypatch):
         with post({"action":"key","key":25}): pass
         assert calls[-1] == ("move_joints",{"arm":"right","q":controller.key_target(load_table(),25)[1],"interpolation_steps":120,
                                              "velocity_limits":[2.]*7,"acceleration_limits":[20.]*7})
-        with post({"action":"key","key":18,"interpolation_steps":120,"velocity_limit":1.5,"acceleration_limit":12}): pass
+        with post({"action":"key","key":12,"interpolation_steps":120,"velocity_limit":1.5,"acceleration_limit":12}): pass
         assert calls[-1][1]["arm"] == "left"
         assert calls[-1][1]["interpolation_steps"] == 120
         assert calls[-1][1]["velocity_limits"] == [1.5]*7
@@ -107,7 +112,7 @@ def test_http_click_routing_busy_guard_and_stop(monkeypatch):
                 with pytest.raises(HTTPError): post({"action":"center",field:value})
         for steps in (None, True, 0, -1, 2.5, "120", 100001):
             with pytest.raises(HTTPError): post({"action":"center","interpolation_steps":steps})
-        for payload in ({"action":"key","key":22},{"action":"key","key":True},{"action":"enable_motor"}):
+        for payload in ({"action":"key","key":35},{"action":"key","key":True},{"action":"enable_motor"}):
             with pytest.raises(HTTPError): post(payload)
         state["state"]="EXECUTING"
         with pytest.raises(HTTPError): post({"action":"key","key":26})
@@ -219,14 +224,16 @@ def test_high_speed_adjacent_key_minimum_uses_continuous_extrema():
     from openarm_app.trajectory import JointTrajectoryPlanner
     planner = JointTrajectoryPlanner([-10]*7, [10]*7)
     table = load_table()
-    for side, key in (("right",25),("left",18)):
+    for side, key in (("right",16),("left",12)):
         args = dict(q_start=table["calibration"]["center_q_rad"][side],
                     q_goal=controller.key_target(table,key)[1], velocity_limits=[2]*7,
                     acceleration_limits=[20]*7, sample_period=1/60)
-        with pytest.raises(ValueError, match="至少需要 8 步"):
-            planner.plan(**args, interpolation_steps=7)
-        tr = planner.plan(**args, interpolation_steps=8)
-        assert tr.time[-1] == 8/60
+        delta = np.max(np.abs(np.subtract(args["q_start"], args["q_goal"])))
+        minimum = math.ceil(60*max(1.875*delta/2, math.sqrt((10/math.sqrt(3))*delta/20)))
+        with pytest.raises(ValueError, match=f"至少需要 {minimum} 步"):
+            planner.plan(**args, interpolation_steps=minimum-1)
+        tr = planner.plan(**args, interpolation_steps=minimum)
+        assert tr.time[-1] == pytest.approx(minimum/60)
         np.testing.assert_array_equal(tr.q[-1], args["q_goal"])
 
 
@@ -253,6 +260,8 @@ def test_score_root_serves_user_standalone_with_simulation_bridge(monkeypatch, t
             asset_tag = '<script id="assets" type="application/json">'
             catalog = json.loads(html.split(asset_tag, 1)[1].split('</script>', 1)[0])
             assert catalog['songs'] == [{'name': song.stem, 'text': score}]
+            assert catalog['keyboardRange']['noteRange'] == 'C2–C7'
+            assert catalog['keyboardRange']['whiteCount'] == 36
             assert 'nonce=' in html
             assert 'nonce-' in response.headers['Content-Security-Policy']
         assert frontend.read_text(encoding='utf-8') == original

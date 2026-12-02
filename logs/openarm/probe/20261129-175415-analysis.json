@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "request_id": "f055db706b8e451e846591e49d8053d9",
+      "samples": 65,
+      "cmd_sag": 0.0,
+      "peak": 0.0,
+      "residual": 0.0,
+      "duration_s": 2.5671738999999434
+    },
+    {
+      "request_id": "dc71f7a4fd67407f876083ca8368a2f1",
+      "samples": 33,
+      "cmd_sag": -1.499623667231674,
+      "peak": 0.0,
+      "residual": 0.0,
+      "duration_s": 1.2929145999996763
+    },
+    {
+      "request_id": "fd4186f0cbca4048966d1361f102fa29",
+      "samples": 34,
+      "cmd_sag": -1.4695701108793173,
+      "peak": 0.0,
+      "residual": 0.0,
+      "duration_s": 1.32022920000054
+    },
+    {
+      "request_id": "60e69108abb341dc8966da174b8ab451",
+      "samples": 54,
+      "cmd_sag": -1.8089310890104855,
+      "peak": 0.0,
+      "residual": 0.0,
+      "duration_s": 2.1217765000001236
+    },
+    {
+      "request_id": "31baef3139d8401a8da7f00ee1fbeca2",
+      "samples": 100,
+      "cmd_sag": -1.813140957461087,
+      "peak": 0.0,
+      "residual": 0.0,
+      "duration_s": 3.9662258999996993
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+﻿probe G3->D3 from A3@-175.00 mm  sweep +22.0 floor +6.0 hold 3.0s
+
+--- clearance (offline replay) ---
+
+console instance 7691d643325a4f839672e41bf85c0103  mode virtual  drive MIT
+WARN drive mode is MIT, expected POS_VEL
+delays: 0.3 1
+job 775b18ff70dc4eccb6df8e4e64cc1a52  41.6s  7 axes
+  [18:39:22] EXECUTING
+  [18:40:04] HOLDING_TARGET
+probe finished; the arm is holding the sweep plane
+
+--- analysis ---
+journal D:\桌面\open CyMon\弹钢琴\logs\openarm\monitor\virtual-7691d643325a4f839672e41bf85c0103.jsonl
+report  D:\桌面\open CyMon\弹钢琴\logs\openarm\probe\20261129-183920-analysis.json
+arms still holding; press Stop in the page to disable

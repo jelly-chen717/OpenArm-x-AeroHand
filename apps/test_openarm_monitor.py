@@ -516,6 +516,7 @@ def test_piano_waits_for_fingers_and_late_wrist_without_failing_motion(monitor_f
 
 
 def test_little_apple_preparation_from_current_and_held_poses():
+    from build_openarm_piano_points import WristModel
     from openarm_piano_performance import PERFORMANCE_SPEED, compile_performance
 
     version, mappings = load_mapping(ROOT / "configs/openarm_joint_mapping.json", hardware=True)
@@ -529,6 +530,8 @@ def test_little_apple_preparation_from_current_and_held_poses():
     assert info["approach_s"] == 3 and info["wait_s"] == 2 and info["prepare_s"] == 8.25
     assert info["speed"] == PERFORMANCE_SPEED["little-apple"]
     assert info["note_count"] == 259 and info["pause_times_us"] == []
+    assert info["first_wrist_targets"]["left"]["xyz_mm"] == (250.19, 213.6, -175.00)
+    assert info["first_wrist_targets"]["right"]["xyz_mm"] == (250.25, -145.0, -170.00)
 
     first_pose = {(side, j): math.radians(q) for side, target in info["first_wrist_targets"].items()
                   for j, q in enumerate(target["joints_deg"], 1)}
@@ -540,24 +543,60 @@ def test_little_apple_preparation_from_current_and_held_poses():
     assert path.sample(6.25)[0] == pytest.approx([first_pose[k] for k in path.keys])
     assert held["trial_fingers"].duration_us - 8_250_000 == round(63_904_297 / info["speed"])
     right_curve = next(arm for arm in path.arms if arm.keys[0][0] == "right")
-    adjacent = next(move for move in held["side_paths"]["right"].transfers if move.profile.speed_override)
-    begin, end = adjacent.start_us / 1e6, adjacent.finish_us / 1e6
-    start_q = right_curve.sample(begin)[0]
-    end_q = right_curve.sample(end)[0]
-    midpoint = right_curve.sample((begin + end) / 2)[0]
-    assert midpoint[-1] - (start_q[-1] + end_q[-1]) / 2 == pytest.approx(math.radians(2))
-    before_end = right_curve.sample(begin + (end - begin) * .95)[0]
-    axis = max(range(6), key=lambda j: abs(end_q[j] - start_q[j]))
-    progress = (before_end[axis] - start_q[axis]) / (end_q[axis] - start_q[axis])
-    assert before_end[-1] == pytest.approx(start_q[-1] + progress * (end_q[-1] - start_q[-1]))
-    assert progress < 1
+    adjacent = next(move for move in held["side_paths"]["right"].transfers if move.speed_override)
+    wrist = WristModel(planner.arms["right"])
+    for move in (*held["side_paths"]["right"].preparation, adjacent):
+        begin, end = move.start_us / 1e6, move.finish_us / 1e6
+        midpoint = wrist.forward(right_curve.sample((begin + end) / 2)[0])
+        y = (move.profile.source.xyz[1] + move.target.xyz[1]) / 2
+        assert midpoint[:3] * 1000 == pytest.approx((250.25, y, -170.), abs=.1)
+        dot = abs(sum(a*b for a, b in zip(midpoint[3:], move.profile.quaternion)))
+        assert math.degrees(2*math.acos(min(1., dot))) < .05
 
     # A slower joint must get extra approach time without changing the wait.
     key = "left", 4
     mappings[key] = replace(mappings[key], scale=.001)
-    steps, slow, _, _ = compile_performance("little-apple", None, mappings)
+    steps, slow, _, _ = compile_performance("little-apple", None, mappings, compile_curve=planner.wrist_compiler)
     assert steps[2].duration_s == slow["approach_s"] > 3
     assert slow["prepare_s"] == pytest.approx(.25 + 3 + slow["approach_s"] + 2, abs=1e-6)
+
+
+def test_retired_fixed_hand_score_is_simulation_only():
+    from openarm_piano_performance import arrange_score, performance_options
+    from paino_skill.controller import music_files
+    from paino_skill.fixed_wrist import WEI_YI_SCORE
+
+    assert WEI_YI_SCORE in {path.stem for path in music_files()}
+    assert WEI_YI_SCORE not in performance_options()
+    with pytest.raises(ValueError, match="请选择控制台曲库中的琴谱"):
+        arrange_score(WEI_YI_SCORE, {})
+
+
+def test_piano_positioning_from_held_key_keeps_fixed_pose_across_revalidation():
+    from build_openarm_piano_points import WristModel
+
+    version, mappings = load_mapping(ROOT / "configs/openarm_joint_mapping.json", hardware=True)
+    points, anchors, _ = load_origin()
+    assert points["right"][25].xyz == (250.25, -77.5, -170.)
+    planner = MotionPlanner(version, mappings, virtual=False)
+    start = {(side, j): math.radians(angle) for side, point in anchors.items()
+             for j, angle in enumerate(point.deg, 1)}
+    goal = next(p for p in points["right"].values() if p.note == "A4")
+    request = dict(scope="start", side="right", key=goal.key)
+    measured = start | {("right", 3): start["right", 3] - math.radians(1)}
+    plan, _ = planner.prepare_piano_trial(request, measured, {"goal": start})
+    trajectory, log = planner.revalidate(plan, measured)
+    assert trajectory.duration == 4.
+    assert trajectory.sample(0)[0] == pytest.approx([start[k] for k in trajectory.keys])
+    wrist = WristModel(planner.arms["right"])
+    right = trajectory.arms[1]
+    for tick in range(101):
+        pose = wrist.forward(right.sample(tick * .04)[0])
+        assert pose[[0, 2]] * 1000 == pytest.approx((250.25, -170.), abs=.01)
+    assert log["wrist_profiles"]["right"][0]["source"] == "C4"
+    assert log["wrist_profiles"]["right"][0]["target"] == "A4"
+    assert wrist.forward(right.sample(2.)[0])[1] * 1000 == pytest.approx(-111.25, abs=.01)
+    assert right.sample(4.)[0] == pytest.approx(tuple(map(math.radians, goal.deg)))
 
 
 def test_full_performance_compiles_and_reports_skipped_notes(monitor_factory):
@@ -591,7 +630,7 @@ def test_piano_origin_and_neighbour_reach_calibrated_targets(monitor_factory, pr
     assert feedback["left"]["piano_finger_keys"] == {"1": 19, "2": 20, "3": 21, "4": 22}
     assert feedback["right"]["piano_finger_keys"] == {"7": 24, "8": 25, "9": 26, "x": 27}
     points, anchors, _ = load_origin()
-    for side, ref, base in [("left", 22, (250.19, 56.1, -170.00)), ("right", 24, (250.25, -55.0, -170.00))]:
+    for side, ref, base in [("left", 22, (250.19, 56.1, -175.00)), ("right", 24, (250.25, -55.0, -170.00))]:
         assert motion["target_deg"][side] == pytest.approx(anchors[side].deg)
         assert anchors[side].key == ref and anchors[side].xyz == base
         assert feedback[side]["endpoints_mm"]["wrist"] == pytest.approx(base, abs=.02)
@@ -1241,25 +1280,26 @@ def test_zero_pose_quick_returns_both_arms(monitor_factory, monkeypatch):
     assert wait_for(monitor, finished)["run"]["stop_confirmed"]
 
 
-def test_zero_return_mirrors_the_start_recipe():
-    """Each reversed segment withdraws exactly the travel of its forward counterpart."""
-    from openarm_start_pose import return_start_steps, return_zero_steps
-    forward, backward = return_start_steps(), return_zero_steps()
-    # The first reversed step starts at the measured pose; the waypoints after it are fixed.
-    assert backward[0].right_deg == forward[-1].right_deg == backward[0].left_deg
-    assert backward[-1].right_deg == forward[0].right_deg == backward[-1].left_deg
-    assert [step.right_deg for step in backward[1:]] == [step.right_deg for step in reversed(forward[:-1])]
-    assert [step.right_deg for step in backward] == [step.left_deg for step in backward]
-    assert [step.duration_s for step in backward] == [step.duration_s for step in reversed(forward)]
-
-    def moves(steps):
-        return [[round(b-a, 6) for a, b in zip(before.right_deg, after.right_deg)]
-                for before, after in zip(steps, steps[1:])]
-    assert moves(backward) == [[-delta for delta in row] for row in reversed(moves(forward))]
+def test_zero_return_lifts_the_wrist_before_withdrawing():
+    """J7 clears the key bed before any other joint moves, then the arm withdraws."""
+    from openarm_start_pose import START_DEG, ZERO_DEG, return_zero_steps
+    steps = return_zero_steps()
+    assert [step.name for step in steps][1] == "起始位（J1 −30° / J2 0° / J4 +120° / J7 +15°）"
+    # The first step commands J7 alone; every other axis keeps its measured value.
+    assert steps[0].right_deg == steps[0].left_deg == (None,)*6 + (45.,)
+    assert steps[1].right_deg == steps[1].left_deg == START_DEG
+    # The user's left-arm waypoint: J3 -20 and J5 +20.
+    assert steps[2].left_deg == (12., -45., -20., 20., 20., 0., 15.)
+    # The right arm mirrors J3/J5 and leaves J1/J2/J4/J6/J7 unchanged.
+    assert steps[2].right_deg == (12., -45., 20., 20., -20., 0., 15.)
+    assert steps[3].right_deg == steps[3].left_deg == ZERO_DEG
+    for index, (left, right) in enumerate(zip(steps[2].left_deg, steps[2].right_deg)):
+        assert left == (-right if index in (2, 4) else right), f"J{index+1} mirror sign"
+    assert all(step.duration_s > 0 for step in steps)
 
 
 def test_zero_return_quick_returns_to_zero_enabled(monitor_factory, monkeypatch):
-    for name in ("ZERO_SECONDS", "J1_J2_SECONDS", "J1_J4_SECONDS", "START_SECONDS"):
+    for name in ("ZERO_SECONDS", "START_SECONDS", "WRIST_SECONDS", "WITHDRAW_SECONDS"):
         monkeypatch.setattr(f"openarm_start_pose.{name}", .2)
     monitor = monitor_factory("virtual")
     wait_for(monitor, lambda s: s["can_prepare"])
@@ -1281,19 +1321,22 @@ def test_zero_return_quick_returns_to_zero_enabled(monitor_factory, monkeypatch)
     plan = monitor.job.plan
     assert plan["source"] == "zero-return"
     assert [name for name, _, _ in plan["steps"]] == [
-        "当前位置 → 起始位（J1 −30° / J2 0° / J4 +120° / J7 +15°）",
-        "J1 −30° / J2 −45° / J4 +90°",
-        "J1 +15° / J2 −45°",
+        "J7 +45°（先抬腕避让，其余轴保持当前位置）",
+        "起始位（J1 −30° / J2 0° / J4 +120° / J7 +15°）",
+        "退出位（J1 +12° / J2 −45° / J3 −20° / J4 +20° / J5 +20° / J6 0° / J7 +15°）",
         "0位（J1～J6 为 0°，J7 +15°）"]
     assert [t for t, _ in plan["trajectory"].points] == pytest.approx([0, .2, .4, .6, .8], abs=1e-6)
     keys = plan["keys"]
     right_index = [keys.index(("right", j)) for j in range(1, 8)]
-    expected = [[-30, 0, 0, 120, 0, 0, 15],
-                [-30, -45, 0, 90, 0, 0, 15],
-                [15, -45, 0, 0, 0, 0, 15],
-                [0, 0, 0, 0, 0, 0, 15]]
-    for point, right in zip(plan["trajectory"].points[1:], expected):
+    left_index = [keys.index(("left", j)) for j in range(1, 8)]
+    # The measured 5° start keeps every axis except J7 on the first step.
+    expected = [([5, 5, 5, 5, 5, 5, 45], [5, 5, 5, 5, 5, 5, 45]),
+                ([-30, 0, 0, 120, 0, 0, 15], [-30, 0, 0, 120, 0, 0, 15]),
+                ([12, -45, 20, 20, -20, 0, 15], [12, -45, -20, 20, 20, 0, 15]),
+                ([0, 0, 0, 0, 0, 0, 15], [0, 0, 0, 0, 0, 0, 15])]
+    for point, (right, left) in zip(plan["trajectory"].points[1:], expected):
         assert [math.degrees(point[1][i]) for i in right_index] == pytest.approx(right, abs=.01)
+        assert [math.degrees(point[1][i]) for i in left_index] == pytest.approx(left, abs=.01)
     monitor.stop_motion(done["run"]["session_id"])
     assert wait_for(monitor, finished)["run"]["stop_confirmed"]
 

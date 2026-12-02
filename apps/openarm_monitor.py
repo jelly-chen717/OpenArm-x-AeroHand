@@ -325,8 +325,9 @@ class Monitor:
             elif source == "start-return":
                 event, message = "motion.start_return", "回0—起始位：0位 → J1+15°/J2−45° → J1−30°/J4+90° → 起始位"
             elif source == "zero-return":
-                event, message = "motion.zero_return", ("逆方向返回：当前位置 → 起始位 → J1−30°/J2−45°/J4+90° → "
-                                                        "J1+15°/J2−45° → 0位（到位后保持使能）")
+                event, message = "motion.zero_return", ("逆方向返回：J7 +45° 抬腕 → 起始位 → 退出位"
+                                                        "（J1+12°/J2−45°/J3∓20°/J4+20°/J5±20°）→ 0位"
+                                                        "（到位后保持使能）")
             elif source == "piano-origin":
                 event, message = "motion.piano_origin", plan["steps"][0][0]
             else:
@@ -339,6 +340,43 @@ class Monitor:
                                                          left_deg=[math.degrees(target[("left", j)])
                                                                    for j in range(1, 8)])
                                                     for name, seconds, target in plan.get("steps", [])]))
+            if plan.get("notice"):
+                self.journal.record("motion.notice", plan["notice"], level="WARN",
+                                    request_id=plan["request_id"])
+            self.preview = None
+            self.revision += 1
+            if self.job and self.job.active:
+                self.continuation = plan
+                result = dict(Job(plan, client, self.job.watch).public(),
+                              session_id=self.job.session_id)
+            else:
+                self.job = Job(plan, client, OperatorWatch())
+                result = self.job.public()
+        self.wake.set()
+        return result
+
+    def start_drop_probe(self, client, delays=None):
+        """Left-wrist drop probe: start pose first, then the delay sweep."""
+        with self.lock:
+            arms, current = self._feedback_view()
+            if not self._start_ready(arms, client):
+                raise Conflict("等待 14 轴反馈就绪后再执行下探检验。")
+            revision = self.revision
+            if self.job and self.job.active:
+                holding = self.job.plan["goal"]
+            else:
+                holding = dict(current)
+        plan, request = self.planner.prepare_drop_probe(current, holding=holding, delays=delays)
+        with self.lock:
+            arms, _ = self._feedback_view()
+            if revision != self.revision or not self._start_ready(arms, client):
+                raise Conflict("控制台状态已变化，请重新操作。")
+            self._check_continuation_axes(plan)
+            self.journal.record("motion.drop_probe", "左手下探检验：起始位 → 工作面 → 各延时往返",
+                                request_id=plan["request_id"], important=True,
+                                data=dict(trajectory=request, drop_probe=request.get("drop_probe"),
+                                          sequence=[dict(name=name, duration_s=seconds)
+                                                    for name, seconds, _ in plan.get("steps", [])]))
             if plan.get("notice"):
                 self.journal.record("motion.notice", plan["notice"], level="WARN",
                                     request_id=plan["request_id"])
@@ -1010,6 +1048,8 @@ def create_server(monitor, port):
                     result = monitor.start_pose_motion("zero-return", client)
                 elif self.path == "/api/start/pose":
                     result = monitor.start_pose_motion("start-pose", client)
+                elif self.path == "/api/probe/drop":
+                    result = monitor.start_drop_probe(client, payload.get("delays"))
                 elif self.path == "/api/start/piano-origin":
                     result = monitor.start_pose_motion("piano-origin", client)
                 elif self.path == "/api/piano/fingering":

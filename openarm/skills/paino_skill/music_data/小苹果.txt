@@ -1,4 +1,5 @@
 # finger_count = 4
+# 8092 实琴腕位从双臂白键点表加载。左 A3 原位 XYZ（mm）为 (250.19, 56.1, -175.00)，左手换位目标沿用该 Z。
 # midi_start_seconds = 6
 # 准备阶段：两臂异步同时移动，index 为覆盖范围最左白键
 left_arm_move(12, 5)

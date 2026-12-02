@@ -233,7 +233,7 @@ function updateControls() {
   else if (trial) $("execute").textContent = trial.dual ? "开始双手试弹" : "开始右手试弹";
   $("execute").disabled = !status?.can_prepare || locked || !state.target;
   const startReady = Boolean(status?.can_start_pose) && !state.pending && !state.stopping;
-  for (const id of ["start-zero", "start-return", "start-pose", "start-zero-return"]) $(id).disabled = !startReady;
+  for (const id of ["start-zero", "start-return", "start-pose", "start-zero-return", "drop-probe"]) $(id).disabled = !startReady;
   $("start-original").disabled = !startReady || !status?.piano_origin;
   const startReason = !status ? "等待本机服务" :
     !status.motion_supported ? "等待 14 轴电机模式就绪" :
@@ -243,7 +243,7 @@ function updateControls() {
   $("start-return").title = `双臂：0位（J7+15°）→ J1+15°/J2-45° → J1-30°/J4+90° → J2回0/J4+120°。${startReady ? "当前可用。" : startReason + "。"}`;
   $("start-pose").title = `双臂直接回到起始位 J1-30°/J2 0°/J4+120°/J7+15°。${startReady ? "当前可用。" : startReason + "。"}`;
   $("start-original").title = pianoOrigin ? originLabel + "，3 秒定位。" + (startReady ? "" : startReason) : "等待加载实琴点表";
-  $("start-zero-return").title = `逆向执行回0—起始位：当前位置 → 起始位 → J1-30°/J2-45°/J4+90° → J1+15°/J2-45° → 0位，到位后保持使能。${startReady ? "当前可用。" : startReason + "。"}`;
+  $("start-zero-return").title = `先 J7 +45° 抬腕避开琴盘 → 起始位（J1-30°/J2 0°/J4+120°/J7+15°）→ 退出位（J1+12°/J2-45°/J3-20°/J4+20°/J5+20°）→ 0位，到位后保持使能。${startReady ? "当前可用。" : startReason + "。"}`;
   $("stop").disabled = !state.run?.active || state.stopping || Boolean(state.run?.stop_reason);
 }
 
@@ -1000,6 +1000,7 @@ for (const [id, path, label] of [
   ["start-pose", "/api/start/pose", "起始位"],
   ["start-original", "/api/start/piano-origin", "钢琴原位"],
   ["start-zero-return", "/api/start/zero-return", "逆方向返回"],
+  ["drop-probe", "/api/probe/drop", "下探检验"],
 ]) {
   $(id).addEventListener("click", async () => {
     if ($(id).disabled) return;

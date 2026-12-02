@@ -106,7 +106,8 @@
             <button type="button" id="start-return" disabled title="0位（J7+15°）→ J1+15°/J2-45° → J1-30°/J4+90° → J2回0/J4+120°">回0—起始位</button>
             <button type="button" id="start-pose" disabled title="跳过回零和中间步骤，双臂直接回到起始位 J1-30°/J2 0°/J4+120°/J7+15°">起始位</button>
             <button type="button" id="start-original" disabled>钢琴原位</button>
-            <button type="button" id="start-zero-return" disabled title="逆向执行回0—起始位：当前位置 → 起始位 → J1-30°/J2-45°/J4+90° → J1+15°/J2-45° → 0位，到位后保持使能">逆方向返回</button>
+            <button type="button" id="start-zero-return" disabled title="先 J7 +45° 抬腕避开琴盘 → 起始位 → 退出位（J1+12°/J2-45°/J3-20°/J4+20°/J5+20°）→ 0位，到位后保持使能">逆方向返回</button>
+            <button type="button" id="drop-probe" disabled title="左手下探检验：从当前钢琴原位起，先抬到原位上方 22 mm，在那里做 G3↔D3 的 0.15/0.3/0.6/1.0 s 四档往返（每段停 3 s），最后单独做一次 6 s 的慢速下探到上方 6 mm 再收回。全程不低于原位。右臂按实测位置保持不动。">下探检验</button>
           </div>
           <div class="segmented modes" role="group" aria-label="控制模式">
             <button type="button" data-mode="ik" aria-pressed="false">IK 控制</button>

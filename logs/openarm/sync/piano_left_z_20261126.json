@@ -1,0 +1,211 @@
+{
+  "points_sha256": "8c7feaa882113dc1d123564fe1c9988444564afdfdc0e15eb93655c9c31734c3",
+  "controller_tick_s": 0.04,
+  "simulation_config": {
+    "name": "openarm_aero_piano",
+    "size_m": [
+      1.24,
+      0.188,
+      0.055
+    ],
+    "center_world_m": [
+      0.67,
+      -0.02,
+      0.42
+    ],
+    "score_hover_clearance_m": 0.01,
+    "white_key_pitch_m": 0.0235,
+    "white_key_gap_m": 0.0008,
+    "first_midi": 21,
+    "key_count": 88,
+    "key_travel_m": 0.008,
+    "palm_pos_m": [
+      0.005,
+      0,
+      0.1065
+    ],
+    "palm_alignment_quat_wxyz": [
+      0.573576436351046,
+      0,
+      -0.8191520442889918,
+      0
+    ],
+    "assumptions": "88 keys A0-C8: 52 white + 36 black. Confirmed white-key center pitch 0.0235 m. Expanded case width 1.24 m; depth 0.188 m and height 0.055 m retained. Ideal contact-driven key travel; not a calibrated acoustic piano action.",
+    "thumb_rest_q_rad": {
+      "cmc_abd": 1.65244276,
+      "cmc_flex": 0.0,
+      "mcp": 0.0,
+      "ip": 0.0
+    }
+  },
+  "origin_notes": {
+    "left": "A3",
+    "right": "C4"
+  },
+  "non_score_files": [
+    "处理汇总.txt"
+  ],
+  "controller_failures": [],
+  "simulation_failures": [],
+  "scores": {
+    "little-apple": {
+      "score": "小苹果.txt",
+      "score_sha256": "f029e83189e57c42b8615c67f6bc9bd89cc3e89d4274045541982408904ce23c",
+      "source": {
+        "arm_moves": {
+          "left": 7,
+          "right": 28
+        },
+        "finger_codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "7",
+          "8",
+          "9",
+          "x"
+        ],
+        "source_first_press_us": 6000000,
+        "source_leading_rest_us": 0,
+        "score_duration_from_first_press_us": 63904297
+      },
+      "source_notes": 259,
+      "played_notes": 259,
+      "speed": 0.8,
+      "first_wrist_targets": {
+        "left": {
+          "note": "A2",
+          "physical_key": 6,
+          "xyz_mm": [
+            250.19,
+            213.6,
+            -173.0
+          ],
+          "joints_deg": [
+            10.265156190409279,
+            -11.65628472432787,
+            -4.365233662710387,
+            89.27589316943009,
+            -22.433985140244076,
+            19.578119123721663,
+            1.9343987922936443
+          ]
+        },
+        "right": {
+          "note": "G4",
+          "physical_key": 19,
+          "xyz_mm": [
+            250.25,
+            -145.0,
+            -170.0
+          ],
+          "joints_deg": [
+            10.953521437983381,
+            -6.719320258744634,
+            -8.670355684309138,
+            92.09531329654132,
+            5.1530468914866985,
+            -8.70177113939661,
+            -0.04164117541980171
+          ]
+        }
+      },
+      "wait_s": 2.0,
+      "prepare_s": 8.25,
+      "pause_times_us": [],
+      "first_attack": {
+        "time_us": 8250000,
+        "notes": [
+          {
+            "side": "left",
+            "midi": 45,
+            "note": "A2"
+          },
+          {
+            "side": "right",
+            "midi": 72,
+            "note": "C5"
+          }
+        ]
+      },
+      "expected_first_attack": {
+        "time_us": 8250000,
+        "notes": [
+          {
+            "side": "left",
+            "midi": 45,
+            "note": "A2"
+          },
+          {
+            "side": "right",
+            "midi": 72,
+            "note": "C5"
+          }
+        ]
+      },
+      "controller_matches": true,
+      "notes_at_unreachable_index_keys": [],
+      "skipped_notes": [],
+      "scheduled_replay": {
+        "wrist_moves": {
+          "left": 7,
+          "right": 33
+        },
+        "overlapping_notes": 4,
+        "same_hand_moves_during_hold": 0,
+        "opposite_hand_moves_during_hold": 0,
+        "incidents": [],
+        "wrong_notes": [],
+        "missing_notes": [],
+        "extra_notes": [],
+        "release_mismatches": []
+      },
+      "controller_tick_replay": {
+        "wrist_moves": {
+          "left": 7,
+          "right": 33
+        },
+        "overlapping_notes": 4,
+        "same_hand_moves_during_hold": 0,
+        "opposite_hand_moves_during_hold": 0,
+        "incidents": [],
+        "wrong_notes": [],
+        "missing_notes": [],
+        "extra_notes": [],
+        "release_mismatches": []
+      },
+      "mujoco_contacts": {
+        "passed": true,
+        "status": "COMPLETED",
+        "error": null,
+        "presses": 259,
+        "releases": 259,
+        "duration_us": 88130371,
+        "keys_released_at_end": true,
+        "wrong_notes": [],
+        "missing_notes": [],
+        "extra_notes": [],
+        "release_mismatches": []
+      }
+    }
+  },
+  "failed": [],
+  "calibration_checks": {
+    "previous_points_sha256": "aaa9644c4767b27e58cd0abdce161e4d15d48279ce7321e059bb757c9466c068",
+    "points_sha256": "8c7feaa882113dc1d123564fe1c9988444564afdfdc0e15eb93655c9c31734c3",
+    "left_rows": 14,
+    "right_rows_unchanged": 22,
+    "left_xy_and_target_orientation_unchanged": true,
+    "max_position_error_mm": 0.002007610780409236,
+    "right_wrist_assignments_and_travel_times_unchanged": true,
+    "apple_right_compiled_path_and_finger_frames_unchanged": true,
+    "score_notes_and_times_unchanged": true,
+    "apple_fingerings_and_wrist_keys_unchanged": true,
+    "apple_left_wrist_targets": [
+      "G2",
+      "A2",
+      "B2"
+    ]
+  }
+}

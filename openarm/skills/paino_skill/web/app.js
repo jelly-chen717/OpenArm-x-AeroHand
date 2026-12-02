@@ -34,19 +34,28 @@ async function enableSound(){await audio.enable();$('sound').textContent='采样
 window.addEventListener('piano-audio-error',e=>notice('采样播放失败：'+e.detail,true));
 $('sound').onclick=()=>enableSound().catch(e=>notice(e.message,true));
 $('volume').oninput=()=>audio.setVolume(Number($('volume').value));
-$('keyMode').onchange=()=>{audio.silence();buttons();notice({play:'点击琴键：机械臂移位，Aero 手指接触后发声。远端琴键可能无法到达。',position:'CSV 定位模式：只数白键，保持原中点与左右分区。',preview:'触屏试音：按住发声、松开衰减，不移动机器人。'}[$('keyMode').value]);};
-function draw(){
+$('keyMode').onchange=()=>{audio.silence();buttons();notice({play:'点击琴键：机械臂移位，Aero 手指接触后发声。远端琴键可能无法到达。',position:'CSV 定位模式：白键从 C2 起编号，C4 起由右手定位。',preview:'触屏试音：按住发声、松开衰减，不移动机器人。'}[$('keyMode').value]);};
+function draw(keyboard){
+ const {whiteCount,keyCount,noteRange}=keyboard.score_range;
+ $('keyboardTitle').textContent=`${noteRange} · ${keyCount} 键`;
+ $('keyboardSpec').textContent=`${whiteCount} 白键 · ${keyCount-whiteCount} 黑键 · ${keyboard.white_key_pitch_m*1000} mm 白键中心距 · ${keyboard.size_m[0]*100} cm 琴身`;
+ $('keyPitch').textContent=`${keyboard.white_key_pitch_m*1000} mm`;
+ $('keyboard').style.setProperty('--piano-white-keys',whiteCount);
  $('keyboard').replaceChildren();
  for(const k of layout){
   const b=document.createElement('button');b.dataset.midi=k.midi;b.className=k.white?'key '+(owner(k.white_key)||''):'black-key';
   if(k.white){b.dataset.key=k.white_key;b.style.gridColumn=k.white_key;b.innerHTML=`<span class="marker">${k.note}</span><b>${k.white_key}</b>`;}
-  else{b.style.left=`${(k.after_white-.29)*100/52}%`;b.style.width=`${.58*100/52}%`;b.textContent=k.note;}
+  else{b.style.left=`${(k.after_white-.29)*100/whiteCount}%`;b.style.width=`${.58*100/whiteCount}%`;b.textContent=k.note;}
   b.title=`${k.note} · MIDI ${k.midi}${k.white?' · 白键 '+k.white_key:''}`;b.setAttribute('aria-label',b.title);if(k.midi===60)b.classList.add('anchor');
   b.onclick=()=>{if($('keyMode').value==='preview')return;void enableSound().then(()=>move($('keyMode').value==='play'?'play':'key',k)).catch(e=>notice(e.message,true));};
   b.onpointerdown=async e=>{if($('keyMode').value!=='preview')return;e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('preview-down');try{await enableSound();if(b.classList.contains('preview-down'))audio.on(k.midi,.7,`preview:${k.midi}`);}catch(ex){notice(ex.message,true);}};
   const up=()=>{b.classList.remove('preview-down');audio.off(`preview:${k.midi}`);};b.onpointerup=up;b.onpointercancel=up;b.onlostpointercapture=up;$('keyboard').append(b);
  }
  if(table){$('rows').replaceChildren();for(const r of table.rows){const tr=document.createElement('tr');for(const v of [names[r.arm],r.key,r.offset_steps,r.delta_y_m.toFixed(4),r.status==='ready'?'可用':'未通过',r.q?r.q.map(x=>x.toFixed(6)).join(' / '):r.error]){const td=document.createElement('td');td.textContent=v;tr.append(td);}$('rows').append(tr);}
+  for(const side of ['left','right']){
+   const key=table.calibration.anchor_keys[side], note=layout.find(k=>k.white_key===key)?.note;
+   $(side+'Anchor').textContent=`${note} · 白键 ${key}`;
+  }
   $('count').textContent=`${table.rows.filter(r=>r.status==='ready').length} / ${table.rows.length}`;$('countNote').textContent='CSV 定位；触键按指尖位置解算';$('tableSummary').textContent=`展开 ${table.rows.length} 行中点定位`;}
  buttons();
 }
@@ -96,5 +105,5 @@ $('demo').onclick=async()=>{
 };
 window.addEventListener('blur',()=>{audio.silence();document.querySelectorAll('[data-finger].held').forEach(b=>{b.classList.remove('held');fingerCommand(b.dataset.hand,b.dataset.finger,0);});document.querySelectorAll('.preview-down').forEach(b=>b.classList.remove('preview-down'));});
 async function poll(){try{apply(await request('/api/state',undefined,4000));}catch(e){online=false;$('connection').textContent='● 仿真未连接';$('connection').classList.remove('online');buttons();}finally{setTimeout(poll,180);}}
-try{const values=await Promise.all([request('/api/table').catch(e=>{log(e.message);return null;}),request('/api/timing'),request('/api/keyboard')]);[table,timing]=values;layout=values[2].keys;preset(timing.default_steps,timing.default_velocity,timing.default_acceleration);$('steps').max=timing.max_steps;draw();notice('88 键已加载。开启声音后，点击琴键让 Aero Hand 触键弹奏。');}catch(e){notice('初始化失败：'+e.message,true);}
+try{const values=await Promise.all([request('/api/table').catch(e=>{log(e.message);return null;}),request('/api/timing'),request('/api/keyboard')]);[table,timing]=values;const keyboard=values[2];layout=keyboard.keys;preset(timing.default_steps,timing.default_velocity,timing.default_acceleration);$('steps').max=timing.max_steps;draw(keyboard);notice(`${layout.length} 键已加载。开启声音后，点击琴键让 Aero Hand 触键弹奏。`);}catch(e){notice('初始化失败：'+e.message,true);}
 setInterval(buttons,500);poll();pianoPoll();

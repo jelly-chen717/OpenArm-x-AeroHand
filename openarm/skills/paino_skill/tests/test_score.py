@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+from paino_skill.fixed_wrist import PROFILE_COMMENT
 from paino_skill.score import parse_score
 
 EXAMPLE = """# ignored t = 999
@@ -65,3 +66,32 @@ def test_user_song_full_file():
     s=parse_score((Path(__file__).parents[1]/'scores/moon.txt').read_text(encoding='utf-8'),finger_count=4)
     assert s.duration_us==107_391_256
     assert len(s.actions)==280 and s.summary()['note_count']==154
+
+
+def test_fixed_duet_moves_the_hand_split_to_d4():
+    text = "left_arm_move(21,1)\nright_arm_move(25,1)\nsleep(1)\nhand(D,1234789x)\nhand(U,1234789x)"
+    with pytest.raises(ValueError):
+        parse_score(text, finger_count=4)
+    score = parse_score(f"{PROFILE_COMMENT}\n{text}", finger_count=4)
+    assert [f["midi"] for f in score.actions[2]["fingers"]] == [55, 57, 59, 60, 62, 64, 65, 67]
+
+
+def test_one_hand_keeps_several_wrist_presets():
+    from paino_skill.fixed_wrist import load_wrist_profile, resolve_presets
+
+    profile = load_wrist_profile()
+    scene = {"first_midi": 36, "key_count": 61, "center_world_m": [0.67, -0.02, 0.42]}
+    presets = resolve_presets(profile, 22.5, scene)
+    assert sorted(k for k in presets if k[0] == "right") == [("right", 25), ("right", 26)]
+    assert ("left", 21) in presets
+    assert all(len(v) == 7 for v in presets.values())
+    # A different scene signature disables the presets instead of misapplying them.
+    assert resolve_presets(profile, 22.5, {**scene, "key_count": 88}) == {}
+
+
+def test_legacy_single_pose_profile_still_resolves():
+    from paino_skill.fixed_wrist import resolve_presets
+
+    legacy = {"simulation": {"22.5": {"left": {"index": 21, "joints_deg": [0] * 7}}}}
+    assert resolve_presets(legacy, 22.5, {}) == {("left", 21): [0] * 7}
+    assert resolve_presets(legacy, 23.5, {}) == {}

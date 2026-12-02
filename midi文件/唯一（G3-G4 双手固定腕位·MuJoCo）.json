@@ -1,0 +1,1239 @@
+{
+  "title": "《唯一》",
+  "mode": "mujoco_offline",
+  "frame": "arm_origin",
+  "note_range": [
+    "G3",
+    "G4"
+  ],
+  "arms": {
+    "left": {
+      "index_note": "C4",
+      "joints_deg": [
+        34.07924252415696,
+        -0.1341669533312943,
+        6.986055794419735,
+        41.182536808132674,
+        -1.9951142648165918,
+        8.067814324977183,
+        15.059312072618127
+      ],
+      "xyz_mm": [
+        331.3153088092804,
+        136.09620928764343,
+        -237.79380321502686
+      ],
+      "orientation_wxyz": [
+        0.7025791451304872,
+        -0.08004315993421202,
+        -0.7025434419480397,
+        -0.08005216768621097
+      ],
+      "yaw_about_index_deg": -13,
+      "additional_base_offset_mm": [
+        0,
+        3,
+        0
+      ],
+      "finger_notes": {
+        "pinky": "G3",
+        "ring": "A3",
+        "middle": "B3",
+        "index": "C4"
+      },
+      "simulator_flex_targets": {
+        "pinky": 0.2543106079101562,
+        "ring": 0.29584808349609376,
+        "middle": 0.31641998291015627,
+        "index": 0.2958389282226563
+      }
+    },
+    "right": {
+      "index_note": "D4",
+      "joints_deg": [
+        35.61953214426487,
+        -3.88088958073915,
+        -38.70915113984722,
+        45.12504835556368,
+        28.154458107879222,
+        -10.776971293222307,
+        16.223507571363044
+      ],
+      "xyz_mm": [
+        317.2585666179657,
+        -82.19993859529495,
+        -237.7345860004425
+      ],
+      "orientation_wxyz": [
+        0.7025764645769514,
+        0.08000637660609188,
+        -0.702539569301514,
+        0.08014639536847011
+      ],
+      "yaw_about_index_deg": 13,
+      "additional_base_offset_mm": [
+        -14,
+        -3,
+        0
+      ],
+      "finger_notes": {
+        "index": "D4",
+        "middle": "E4",
+        "ring": "F4",
+        "pinky": "G4"
+      },
+      "simulator_flex_targets": {
+        "index": 0.29646606445312496,
+        "middle": 0.317120361328125,
+        "ring": 0.296630859375,
+        "pinky": 0.2551483154296874
+      }
+    }
+  },
+  "worked_scene": {
+    "name": "openarm_aero_piano",
+    "size_m": [
+      1.24,
+      0.188,
+      0.055
+    ],
+    "center_world_m": [
+      0.67,
+      -0.02,
+      0.42
+    ],
+    "score_hover_clearance_m": 0.01,
+    "white_key_pitch_m": 0.0235,
+    "white_key_gap_m": 0.0008,
+    "first_midi": 21,
+    "key_count": 88,
+    "key_travel_m": 0.008,
+    "palm_pos_m": [
+      0.005,
+      0,
+      0.1065
+    ],
+    "palm_alignment_quat_wxyz": [
+      0.573576436351046,
+      0,
+      -0.8191520442889918,
+      0
+    ],
+    "assumptions": "88 keys A0-C8: 52 white + 36 black. Confirmed white-key center pitch 0.0235 m. Expanded case width 1.24 m; depth 0.188 m and height 0.055 m retained. Ideal contact-driven key travel; not a calibrated acoustic piano action.",
+    "thumb_rest_q_rad": {
+      "cmc_abd": 1.65244276,
+      "cmc_flex": 0.0,
+      "mcp": 0.0,
+      "ip": 0.0
+    }
+  },
+  "virtual_controller_joint_preview": {
+    "arm": "both",
+    "mode": "joint",
+    "targets": {
+      "left": [
+        34.07924252415696,
+        -0.1341669533312943,
+        6.986055794419735,
+        41.182536808132674,
+        -1.9951142648165918,
+        8.067814324977183,
+        15.059312072618127
+      ],
+      "right": [
+        35.61953214426487,
+        -3.88088958073915,
+        -38.70915113984722,
+        45.12504835556368,
+        28.154458107879222,
+        -10.776971293222307,
+        16.223507571363044
+      ]
+    },
+    "duration_s": 4.0,
+    "speed_percent": 50
+  },
+  "playback": {
+    "bpm": 72,
+    "repeats": 2,
+    "duration_us": 26666667,
+    "note_count": 128,
+    "events": [
+      {
+        "note": "A3",
+        "on_us": 0,
+        "off_us": 140000,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 208333,
+        "off_us": 348333,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 416667,
+        "off_us": 556667,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 625000,
+        "off_us": 765000,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "G4",
+        "on_us": 833333,
+        "off_us": 973333,
+        "midi": 67,
+        "side": "right",
+        "finger": "pinky"
+      },
+      {
+        "note": "C4",
+        "on_us": 1041667,
+        "off_us": 1181667,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 1250000,
+        "off_us": 1390000,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 1458333,
+        "off_us": 1598333,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 1666667,
+        "off_us": 1806667,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 1875000,
+        "off_us": 2015000,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 2083333,
+        "off_us": 2223333,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 2291667,
+        "off_us": 2431667,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "G4",
+        "on_us": 2500000,
+        "off_us": 2640000,
+        "midi": 67,
+        "side": "right",
+        "finger": "pinky"
+      },
+      {
+        "note": "C4",
+        "on_us": 2708333,
+        "off_us": 2848333,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 2916667,
+        "off_us": 3056667,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 3125000,
+        "off_us": 3265000,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "G3",
+        "on_us": 3333333,
+        "off_us": 3473333,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 3541667,
+        "off_us": 3681667,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 3750000,
+        "off_us": 3890000,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 3958333,
+        "off_us": 4098333,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "E4",
+        "on_us": 4166667,
+        "off_us": 4306667,
+        "midi": 64,
+        "side": "right",
+        "finger": "middle"
+      },
+      {
+        "note": "B3",
+        "on_us": 4375000,
+        "off_us": 4515000,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 4583333,
+        "off_us": 4723333,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 4791667,
+        "off_us": 4931667,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 5000000,
+        "off_us": 5140000,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 5208333,
+        "off_us": 5348333,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 5416667,
+        "off_us": 5556667,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 5625000,
+        "off_us": 5765000,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "E4",
+        "on_us": 5833333,
+        "off_us": 5973333,
+        "midi": 64,
+        "side": "right",
+        "finger": "middle"
+      },
+      {
+        "note": "B3",
+        "on_us": 6041667,
+        "off_us": 6181667,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 6250000,
+        "off_us": 6390000,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 6458333,
+        "off_us": 6598333,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "A3",
+        "on_us": 6666667,
+        "off_us": 6806667,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 6875000,
+        "off_us": 7015000,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 7083333,
+        "off_us": 7223333,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 7291667,
+        "off_us": 7431667,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "G4",
+        "on_us": 7500000,
+        "off_us": 7640000,
+        "midi": 67,
+        "side": "right",
+        "finger": "pinky"
+      },
+      {
+        "note": "C4",
+        "on_us": 7708333,
+        "off_us": 7848333,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 7916667,
+        "off_us": 8056667,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 8125000,
+        "off_us": 8265000,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 8333333,
+        "off_us": 8473333,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 8541667,
+        "off_us": 8681667,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 8750000,
+        "off_us": 8890000,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 8958333,
+        "off_us": 9098333,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "G4",
+        "on_us": 9166667,
+        "off_us": 9306667,
+        "midi": 67,
+        "side": "right",
+        "finger": "pinky"
+      },
+      {
+        "note": "C4",
+        "on_us": 9375000,
+        "off_us": 9515000,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 9583333,
+        "off_us": 9723333,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 9791667,
+        "off_us": 9931667,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "G3",
+        "on_us": 10000000,
+        "off_us": 10140000,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 10208333,
+        "off_us": 10348333,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 10416667,
+        "off_us": 10556667,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 10625000,
+        "off_us": 10765000,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "E4",
+        "on_us": 10833333,
+        "off_us": 10973333,
+        "midi": 64,
+        "side": "right",
+        "finger": "middle"
+      },
+      {
+        "note": "B3",
+        "on_us": 11041667,
+        "off_us": 11181667,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 11250000,
+        "off_us": 11390000,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 11458333,
+        "off_us": 11598333,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 11666667,
+        "off_us": 11806667,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 11875000,
+        "off_us": 12015000,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 12083333,
+        "off_us": 12223333,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 12291667,
+        "off_us": 12431667,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "E4",
+        "on_us": 12500000,
+        "off_us": 12640000,
+        "midi": 64,
+        "side": "right",
+        "finger": "middle"
+      },
+      {
+        "note": "B3",
+        "on_us": 12708333,
+        "off_us": 12848333,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 12916667,
+        "off_us": 13056667,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 13125000,
+        "off_us": 13265000,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "A3",
+        "on_us": 13333333,
+        "off_us": 13473333,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 13541667,
+        "off_us": 13681667,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 13750000,
+        "off_us": 13890000,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 13958333,
+        "off_us": 14098333,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "G4",
+        "on_us": 14166667,
+        "off_us": 14306667,
+        "midi": 67,
+        "side": "right",
+        "finger": "pinky"
+      },
+      {
+        "note": "C4",
+        "on_us": 14375000,
+        "off_us": 14515000,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 14583333,
+        "off_us": 14723333,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 14791667,
+        "off_us": 14931667,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 15000000,
+        "off_us": 15140000,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 15208333,
+        "off_us": 15348333,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 15416667,
+        "off_us": 15556667,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 15625000,
+        "off_us": 15765000,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "G4",
+        "on_us": 15833333,
+        "off_us": 15973333,
+        "midi": 67,
+        "side": "right",
+        "finger": "pinky"
+      },
+      {
+        "note": "C4",
+        "on_us": 16041667,
+        "off_us": 16181667,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 16250000,
+        "off_us": 16390000,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 16458333,
+        "off_us": 16598333,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "G3",
+        "on_us": 16666667,
+        "off_us": 16806667,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 16875000,
+        "off_us": 17015000,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 17083333,
+        "off_us": 17223333,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 17291667,
+        "off_us": 17431667,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "E4",
+        "on_us": 17500000,
+        "off_us": 17640000,
+        "midi": 64,
+        "side": "right",
+        "finger": "middle"
+      },
+      {
+        "note": "B3",
+        "on_us": 17708333,
+        "off_us": 17848333,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 17916667,
+        "off_us": 18056667,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 18125000,
+        "off_us": 18265000,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 18333333,
+        "off_us": 18473333,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 18541667,
+        "off_us": 18681667,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 18750000,
+        "off_us": 18890000,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 18958333,
+        "off_us": 19098333,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "E4",
+        "on_us": 19166667,
+        "off_us": 19306667,
+        "midi": 64,
+        "side": "right",
+        "finger": "middle"
+      },
+      {
+        "note": "B3",
+        "on_us": 19375000,
+        "off_us": 19515000,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 19583333,
+        "off_us": 19723333,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 19791667,
+        "off_us": 19931667,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "A3",
+        "on_us": 20000000,
+        "off_us": 20140000,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 20208333,
+        "off_us": 20348333,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 20416667,
+        "off_us": 20556667,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 20625000,
+        "off_us": 20765000,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "G4",
+        "on_us": 20833333,
+        "off_us": 20973333,
+        "midi": 67,
+        "side": "right",
+        "finger": "pinky"
+      },
+      {
+        "note": "C4",
+        "on_us": 21041667,
+        "off_us": 21181667,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 21250000,
+        "off_us": 21390000,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 21458333,
+        "off_us": 21598333,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 21666667,
+        "off_us": 21806667,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 21875000,
+        "off_us": 22015000,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 22083333,
+        "off_us": 22223333,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 22291667,
+        "off_us": 22431667,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "G4",
+        "on_us": 22500000,
+        "off_us": 22640000,
+        "midi": 67,
+        "side": "right",
+        "finger": "pinky"
+      },
+      {
+        "note": "C4",
+        "on_us": 22708333,
+        "off_us": 22848333,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "A3",
+        "on_us": 22916667,
+        "off_us": 23056667,
+        "midi": 57,
+        "side": "left",
+        "finger": "ring"
+      },
+      {
+        "note": "C4",
+        "on_us": 23125000,
+        "off_us": 23265000,
+        "midi": 60,
+        "side": "left",
+        "finger": "index"
+      },
+      {
+        "note": "G3",
+        "on_us": 23333333,
+        "off_us": 23473333,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 23541667,
+        "off_us": 23681667,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 23750000,
+        "off_us": 23890000,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 23958333,
+        "off_us": 24098333,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "E4",
+        "on_us": 24166667,
+        "off_us": 24306667,
+        "midi": 64,
+        "side": "right",
+        "finger": "middle"
+      },
+      {
+        "note": "B3",
+        "on_us": 24375000,
+        "off_us": 24515000,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 24583333,
+        "off_us": 24723333,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 24791667,
+        "off_us": 24931667,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 25000000,
+        "off_us": 25140000,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 25208333,
+        "off_us": 25348333,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 25416667,
+        "off_us": 25556667,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 25625000,
+        "off_us": 25765000,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "E4",
+        "on_us": 25833333,
+        "off_us": 25973333,
+        "midi": 64,
+        "side": "right",
+        "finger": "middle"
+      },
+      {
+        "note": "B3",
+        "on_us": 26041667,
+        "off_us": 26181667,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      },
+      {
+        "note": "G3",
+        "on_us": 26250000,
+        "off_us": 26390000,
+        "midi": 55,
+        "side": "left",
+        "finger": "pinky"
+      },
+      {
+        "note": "B3",
+        "on_us": 26458333,
+        "off_us": 26598333,
+        "midi": 59,
+        "side": "left",
+        "finger": "middle"
+      }
+    ]
+  },
+  "verification": {
+    "approach_from_simulator_home": {
+      "collision_samples": 0,
+      "sampled_minimum_hand_gap_mm": 5.614758102421983,
+      "worst_contact": [
+        0.0,
+        "",
+        ""
+      ]
+    },
+    "simulator_start_joints_deg": {
+      "left": [
+        -0.0,
+        0.0,
+        0.0,
+        89.99998127603166,
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      "right": [
+        0.0,
+        -0.0,
+        0.0,
+        89.99998127603166,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "minimum_hand_clearance_mm": 5.614758102421983,
+    "all_eight_simultaneous": {
+      "midis": [
+        55,
+        57,
+        59,
+        60,
+        62,
+        64,
+        65,
+        67
+      ],
+      "hand_clearance_mm": 7.463343256474447
+    },
+    "matched_contact_events": 256
+  },
+  "physical_transfer": {
+    "status": "requires_physical_key_and_tool_alignment",
+    "scene_pitch_mm": 23.5,
+    "physical_piano_pitch_mm": 22.5
+  }
+}

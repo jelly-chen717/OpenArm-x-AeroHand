@@ -8,7 +8,7 @@ from pathlib import Path
 
 from build_openarm_piano_points import WristModel
 from openarm_app.sim_server import ArmServerState
-from openarm_joint_mapping import load_mapping
+from openarm_joint_mapping import LIMIT_TOLERANCE, load_mapping
 from openarm_monitor import PERIOD
 from openarm_monitor_motion import MotionPlanner
 from openarm_piano_air import MIDI_START, PREPARE_S
@@ -96,8 +96,8 @@ def _console_events(plan, wrists, anchors, pitch_mm, *, quantize):
             sample = event.time_us // period_us * period_us if quantize else event.time_us
             q = curves[side].sample(sample / US_PER_S)[0]
             if q not in fk_cache:
-                y_mm = float(wrists[side].forward(q)[1]) * 1_000
-                fk_cache[q] = anchors[side].key + math.floor((anchors[side].xyz[1] - y_mm) / pitch_mm + .5)
+                xyz_mm = wrists[side].forward(q)[:3] * 1_000
+                fk_cache[q] = anchors[side].key + math.floor((anchors[side].xyz[1] - xyz_mm[1]) / pitch_mm + .5)
             wrist_key = fk_cache[q]
             for channel, down in event.changes:
                 offset = channel - 3
@@ -237,12 +237,82 @@ def _first_attack(events):
                                      if t == first and action == "on" and m >= 0])
 
 
-def verify(output, score_ids, *, simulate, piano_config=None):
+def _verify_fixed_wrist(plan, wrists, mappings):
+    """Replay commanded geometry on the score clock, including global CAN ticks."""
+    period_us = round(PERIOD * US_PER_S)
+    verify_after_us = round(plan["piano_trial"]["prepare_s"] * US_PER_S)
+    cases, missing = {}, []
+    sample_times = set()
+    samples = 0
+    for arm in plan["trajectory"].arms:
+        side = arm.keys[0][0]
+        for (start, q0), (end, q1) in zip(arm.points, arm.points[1:]):
+            start_us, end_us = (round(t * US_PER_S) for t in (start, end))
+            move = arm.transfers.get(start_us)
+            if move is None:
+                if start_us >= verify_after_us and q0 != q1:
+                    missing.append((side, start_us, end_us))
+                continue
+            assert move.finish_us == end_us
+            profile = move.profile
+            label = f"{side} {profile.source.note}→{profile.target.note}"
+            case = cases.setdefault(label, dict(**profile.metadata(), occurrences=0, samples=0,
+                                                spans_s=[], command_error_xyz_mm=[0.]*3,
+                                                command_orientation_error_deg=0., joint_margin_rad=math.inf))
+            case["occurrences"] += 1
+            span = end_us - start_us
+            if span / US_PER_S not in case["spans_s"]:
+                case["spans_s"].append(span / US_PER_S)
+            tick_start = (start_us + period_us - 1) // period_us * period_us
+            ticks = {start_us, end_us, *range(tick_start, end_us, period_us)}
+            sample_times.update(ticks)
+            case["samples"] += len(ticks)
+            samples += len(ticks)
+            lo, hi = zip(*(mappings[key].limits for key in arm.keys))
+            for tick in ticks:
+                u = (tick - start_us) / span
+                progress = 10*u**3 - 15*u**4 + 6*u**5
+                expected = tuple(a + progress*(b-a)
+                                 for a, b in zip(profile.xyz_start_mm, profile.xyz_finish_mm))
+                q, _ = arm.sample(tick / US_PER_S)
+                actual = wrists[side].forward(q)
+                case["command_error_xyz_mm"] = [max(prev, abs(float(x)*1000-y))
+                                                for prev, x, y in zip(case["command_error_xyz_mm"], actual, expected)]
+                dot = abs(sum(a*b for a, b in zip(actual[3:], profile.quaternion)))
+                case["command_orientation_error_deg"] = max(
+                    case["command_orientation_error_deg"], math.degrees(2*math.acos(min(1., dot))))
+                margin = min(min(qj-a, b-qj) for qj, a, b in zip(q, lo, hi))
+                case["joint_margin_rad"] = min(case["joint_margin_rad"], margin)
+    arms = plan["trajectory"].arms
+    minimum_separation = None
+    if len(arms) == 2 and sample_times:
+        positions = {}
+        for tick in sorted(sample_times):
+            xyz = []
+            for arm in arms:
+                side = arm.keys[0][0]
+                q, _ = arm.sample(tick / US_PER_S)
+                if (side, q) not in positions:
+                    positions[side, q] = wrists[side].forward(q)[:3]
+                xyz.append(positions[side, q])
+            separation = 1000 * math.dist(*xyz)
+            minimum_separation = separation if minimum_separation is None else min(minimum_separation, separation)
+    passed = not missing and all(max(case["command_error_xyz_mm"]) <= .1
+                                 and case["command_orientation_error_deg"] <= .05
+                                 and case["joint_margin_rad"] >= -LIMIT_TOLERANCE
+                                 and max(case["max_error_xyz_mm"]) <= .1
+                                 and case["max_orientation_error_deg"] <= .05
+                                 for case in cases.values())
+    return dict(passed=passed, samples=samples, missing_transfers=missing, cases=cases,
+                min_simultaneous_wrist_distance_mm=minimum_separation)
+
+
+def verify(output, score_ids, *, simulate, piano_config=None, fixed_xz=False):
     version, mappings = load_mapping(ROOT / "configs/openarm_joint_mapping.json", hardware=True)
     planner = MotionPlanner(version, mappings, virtual=False)
     wrists = {side: WristModel(arm) for side, arm in planner.arms.items()}
     points, anchors, digest = load_origin()
-    start = {(side, j): math.radians(q) for side, point in anchors.items() for j, q in enumerate(point.deg, 1)}
+    origin_start = {(side, j): math.radians(q) for side, point in anchors.items() for j, q in enumerate(point.deg, 1)}
     if simulate:
         engine = ArmServerState(scene="piano", piano_config=piano_config)
         native_start = {side: engine.score.hand_position(side, point.key - (3 if side == "left" else 0))["q"].copy()
@@ -251,12 +321,11 @@ def verify(output, score_ids, *, simulate, piano_config=None):
     failed = []
     for score_id in score_ids:
         file = SCORES[score_id]
-        plan, _ = planner.prepare_piano_trial(dict(mode="piano-performance", score_id=score_id), start, None)
+        plan, _ = planner.prepare_piano_trial(dict(mode="piano-performance", score_id=score_id), origin_start, None)
         info = plan["piano_trial"]
         assert info["wait_s"] == ENTRY_WAIT_S and info["speed"] == PERFORMANCE_SPEED.get(score_id, 1.)
         assert not info["moves_over_budget"]
-        origin = next(target for label, _, target in plan["steps"] if label.startswith("钢琴原位"))
-        assert origin == start
+        assert next(target for label, _, target in plan["steps"] if label.startswith("钢琴原位")) == origin_start
         expected, skipped, original_high, parsed = _source_events(file, info)
         exact, high, motion = _console_events(plan, wrists, anchors, 22.5, quantize=False)
         sampled, _, sampled_motion = _console_events(plan, wrists, anchors, 22.5, quantize=True)
@@ -267,16 +336,18 @@ def verify(output, score_ids, *, simulate, piano_config=None):
             round(parsed["score_duration_from_first_press_us"] / info["speed"])
             + len(info["pause_times_us"]) * US_PER_S)
         passed = sampled == exact == expected and not motion["incidents"] and not sampled_motion["incidents"]
+        geometry = _verify_fixed_wrist(plan, wrists, mappings) if fixed_xz else None
         contacts = None
         if simulate:
             native_expected = Counter()
             for (stamp, action, side, midi), count in expected.items():
                 native_expected[stamp, action, side if action == "on" else "", midi] += count
             try:
-                contacts = _contact_replay(engine, _native_text(plan, points, anchors), native_expected, native_start)
+                text = _native_text(plan, points, anchors)
+                contacts = _contact_replay(engine, text, native_expected, native_start)
             except (ValueError, RuntimeError, AssertionError) as exc:
                 contacts = dict(passed=False, error=str(exc))
-        if not passed or contacts is not None and not contacts["passed"]:
+        if not passed or (geometry and not geometry["passed"]) or (contacts and not contacts["passed"]):
             failed.append(score_id)
         results[score_id] = {
             "score": file.name, "score_sha256": info["score_sha256"],
@@ -290,11 +361,13 @@ def verify(output, score_ids, *, simulate, piano_config=None):
             "scheduled_replay": dict(**motion, **_differences(expected, exact)),
             "controller_tick_replay": dict(**sampled_motion, **_differences(expected, sampled)),
             "mujoco_contacts": contacts,
+            "fixed_xz": geometry,
         }
         print(score_id, "console", passed, "notes", info["note_count"], "skipped", len(skipped),
               "sync pauses", len(info["pause_times_us"]), "MuJoCo",
               contacts["passed"] if contacts is not None else "not run",
-              contacts.get("error") if contacts and not contacts["passed"] else "", flush=True)
+              contacts.get("error") if contacts and not contacts["passed"] else "",
+              "fixed_xz", geometry["passed"] if geometry is not None else "not run", flush=True)
     output.parent.mkdir(parents=True, exist_ok=True)
     payload = dict(points_sha256=digest, controller_tick_s=PERIOD,
                    simulation_config=engine.scene_config if simulate else None,
@@ -314,6 +387,8 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--score", action="append", choices=SCORES, help="Verify only the named score (repeatable)")
     parser.add_argument("--controller-only", action="store_true", help="Skip the native MuJoCo contact replay")
+    parser.add_argument("--fixed-xz", action="store_true", help="Check fixed-pose geometry at the 40 ms command ticks")
     parser.add_argument("--piano-config", type=Path, help="Optional MuJoCo-only scene geometry for contact replay")
     args = parser.parse_args()
-    verify(args.output, args.score or SCORES, simulate=not args.controller_only, piano_config=args.piano_config)
+    verify(args.output, args.score or SCORES, simulate=not args.controller_only, piano_config=args.piano_config,
+           fixed_xz=args.fixed_xz)

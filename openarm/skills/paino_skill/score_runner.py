@@ -8,6 +8,8 @@ import numpy as np
 from openarm_app.trajectory import JointTrajectoryPlanner
 from openarm_app.trajectory.quintic import quintic
 from openarm_app.joint_convention import SIGNS
+from paino_skill.fixed_wrist import load_wrist_profile, resolve_presets, uses_fixed_wrist
+from paino_skill.performance import note_name
 from paino_skill.score import PHYSICAL, WHITES, parse_score
 
 
@@ -60,6 +62,10 @@ class ScoreRunner:
         if key in self.position_cache:
             return self.position_cache[key]
         e, p = self.engine, self.engine.piano
+        covered_midis = WHITES[index-1:index+3]
+        if any(midi not in p.midis for midi in covered_midis):
+            raise ValueError(f"曲谱白键 {index}–{index+3} 超出当前仿真键盘 "
+                             f"{note_name(min(p.midis))}–{note_name(max(p.midis))}")
         index_key = index + (3 if side == "left" else 0)
         midi = WHITES[index_key-1]
         hover_offset = e.scene_config.get("score_hover_clearance_m", 0.)
@@ -188,13 +194,21 @@ class ScoreRunner:
         peak_velocity = peak_acceleration = 0.
         starts = {s: e.joints[s].copy() for s in e.SIDES}
         last = {s: q.copy() for s, q in starts.items()}
+        fixed = {}
+        if uses_fixed_wrist(text.lstrip("\ufeff").splitlines()):
+            pitch_mm = e.scene_config["white_key_pitch_m"] * 1000
+            fixed = resolve_presets(load_wrist_profile(), pitch_mm, e.scene_config)
         plans, positions = {}, {}
         for i, a in enumerate(score.actions):
             if a["kind"] != "move":
                 continue
             side, index, duration = a["side"], a["index"], a["duration_us"]/1e6
             try:
-                pose = self.hand_position(side, index)
+                preset = fixed.get((side, index))
+                if preset is not None:
+                    pose = self._validate_position(side, index, np.deg2rad(preset))
+                else:
+                    pose = self.hand_position(side, index)
                 q = pose["q"]
                 limits = e.arms[side].limits
                 planner = JointTrajectoryPlanner(limits[:, 0], limits[:, 1])

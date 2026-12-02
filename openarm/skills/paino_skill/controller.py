@@ -17,9 +17,9 @@ from openarm_app.trajectory.timing import (
     interpolation_steps,
 )
 from paino_skill.points import CSV_PATH, load_table
-from paino_skill.scene import PIANO
+from paino_skill.scene import PIANO, load_scene_config
 from paino_skill.performance import keyboard_layout
-from paino_skill.score import parse_score
+from paino_skill.score import WHITES, parse_score
 
 
 # Ideal simulation settings, not measured or calibrated hardware capabilities.
@@ -47,16 +47,30 @@ def motion_limit(value, label):
 
 
 def key_target(table, key):
-    if isinstance(key, bool) or not isinstance(key, int) or not 1 <= key <= 52:
-        raise ValueError("白键编号必须是 1–52 的整数")
-    regions = table["calibration"]["regions"]
+    cfg = table["calibration"]
+    count = cfg["white_key_count"]
+    if isinstance(key, bool) or not isinstance(key, int) or not 1 <= key <= count:
+        raise ValueError(f"白键编号必须是 1–{count} 的整数")
+    regions = cfg["regions"]
     side = next((s for s, (lo, hi) in regions.items() if lo <= key <= hi), None)
     if side is None:
-        raise ValueError("20–23 号白键尚未分配机械臂")
+        raise ValueError("该白键尚未分配机械臂")
     row = next((r for r in table["rows"] if r["arm"] == side and r["key"] == key), None)
     if row is None or row["status"] != "ready":
         raise ValueError("该键位没有通过 IK 验证的点位，请查看点位表")
     return side, row["q"]
+
+
+def keyboard_data():
+    cfg = load_scene_config()
+    keys = keyboard_layout(cfg)
+    whites = [k["midi"] for k in keys if k["white"]]
+    span = {"minMidi": keys[0]["midi"], "maxMidi": keys[-1]["midi"],
+            "firstWhite": WHITES.index(whites[0]) + 1, "lastWhite": WHITES.index(whites[-1]) + 1,
+            "whiteCount": len(whites), "keyCount": len(keys),
+            "noteRange": f"{keys[0]['note']}–{keys[-1]['note']}"}
+    return {"keys": keys, "size_m": cfg["size_m"], "white_key_pitch_m": cfg["white_key_pitch_m"],
+            "score_range": span}
 
 
 def create_server(port=8089, sim_port=8769, *, score_only=False):
@@ -113,6 +127,7 @@ def create_server(port=8089, sim_port=8769, *, score_only=False):
                     asset_end = html.index("</script>", asset_start)
                     bundled = json.loads(html[asset_start:asset_end])
                     bundled["samples"] = {}
+                    bundled["keyboardRange"] = keyboard_data()["score_range"]
                     songs = {song["name"]: song for song in bundled["songs"]}
                     for path in music_files():
                         try:
@@ -159,8 +174,7 @@ def create_server(port=8089, sim_port=8769, *, score_only=False):
                 if self.path == "/api/table":
                     return self.reply(200, load_table())
                 if self.path == "/api/keyboard":
-                    cfg = json.loads((PIANO / "scene.json").read_text(encoding="utf-8"))
-                    return self.reply(200, {"keys": keyboard_layout(cfg), "size_m": cfg["size_m"]})
+                    return self.reply(200, keyboard_data())
                 if urlparse(self.path).path == "/api/piano":
                     after = int(parse_qs(urlparse(self.path).query).get("after", ["0"])[0])
                     if after < 0:

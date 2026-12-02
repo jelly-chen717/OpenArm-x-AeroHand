@@ -7,14 +7,15 @@ from pathlib import Path
 
 import numpy as np
 
-from openarm_app.kinematics import OpenArmIK
 from openarm_app.joint_convention import CONVENTION_VERSION, SIGNS
 from openarm_app.kinematics.openarm_ik import IKConvergenceError, pose_error
+from paino_skill.performance import keyboard_layout
 from paino_skill.scene import PIANO
 
 CALIBRATION = PIANO / "calibration.json"
-CSV_PATH = PIANO / "points.csv"
-MANIFEST = PIANO / "points.json"
+CSV_PATH = PIANO / "points_61key.csv"
+MANIFEST = PIANO / "points_61key.json"
+PIANO_REFERENCE = PIANO.parents[2] / "configs/openarm_piano_white_keys.json"
 FIELDS = ["arm", "key", "offset_steps", "delta_y_m", "status", "position_error_m",
           "orientation_error_rad", *[f"q{i}" for i in range(1, 8)],
           "x_m", "y_m", "z_m", "qw", "qx", "qy", "qz", "error"]
@@ -26,52 +27,68 @@ def calibration():
         raise ValueError('钢琴中点角度坐标版本不匹配，请先换算')
     if cfg["numbering"] != "white_1_based":
         raise ValueError("当前点位生成仅支持从 1 开始的白键编号")
-    if not 0 < cfg["white_pitch_m"] < .1 or not 1 <= cfg["steps_each_direction"] <= 14:
-        raise ValueError("键距或点位数量无效")
+    if not 1 <= cfg["steps_each_direction"] <= 14:
+        raise ValueError("点位数量无效")
     return cfg
 
 
 def generate():
+    from openarm_app.sim_server import ArmServerState
+
+    # Keep the original simulation joint seeds and the legacy air-play tables.
+    # The current physical reference supplies note names and the split only.
     cfg = calibration()
-    right = OpenArmIK()
-    arms = {"right": right, "left": OpenArmIK(right.xml, side="left", model=right.setup.model)}
+    reference = json.loads(PIANO_REFERENCE.read_bytes())
+    engine = ArmServerState(scene="piano")
+    whites = {key["note"]: key for key in keyboard_layout(engine.scene_config) if key["white"]}
+    split = reference["right_first_physical_white_key"]
+    anchor_notes = {side: anchor["note"] for side, anchor in reference["anchors"].items()}
+    cfg.update(white_pitch_m=engine.scene_config["white_key_pitch_m"],
+               white_key_count=len(whites), central_c_key=whites["C4"]["white_key"],
+               anchor_keys={side: whites[note]["white_key"] for side, note in anchor_notes.items()},
+               regions={"left": [1, split - 1], "right": [split, len(whites)]},
+               notes="C2 起算的仿真白键定位。原位使用 V1/Aero 几何的食指悬停解。")
+    cfg["reference_fingers"] = {"left": "左手食指", "right": "右手食指"}
+    cfg["center_q_rad"] = {
+        side: engine.piano.play_target(side, "index", whites[note]["midi"])[0].tolist()
+        for side, note in anchor_notes.items()
+    }
+    arms = engine.arms
     rows = []
     for side, arm in arms.items():
         middle = arm._joints(cfg["center_q_rad"][side])
         pose = arm.forward(middle)
         anchor = cfg["anchor_keys"][side]
+        lo, hi = cfg["regions"][side]
         for direction in (0, -1, 1):
             seed = middle.copy()
             offsets = [0] if not direction else [direction*i for i in range(1, cfg["steps_each_direction"]+1)]
             for offset in offsets:
                 key = anchor + offset
+                if not lo <= key <= hi:
+                    continue
                 target = pose.copy()
                 target[1] -= offset*cfg["white_pitch_m"]
                 row = {"arm": side, "key": key, "offset_steps": offset,
                        "delta_y_m": -offset*cfg["white_pitch_m"], "status": "unreachable", "error": ""}
                 row.update(zip(["x_m", "y_m", "z_m", "qw", "qx", "qy", "qz"], target.tolist()))
-                if not 1 <= key <= cfg.get("white_key_count", 52):
-                    row["error"] = "超出白键范围"
-                else:
-                    candidates = [seed, middle]
-                    alternate = middle.copy()
-                    alternate[1] = SIGNS[side][1] * (.6 if side == "right" else -.6)
-                    candidates.append(alternate)
-                    for candidate in candidates:
-                        try:
-                            q = middle.copy() if offset == 0 else arm.inverse(
-                                target, candidate, max_iterations=300,
-                                position_tolerance=.0002, orientation_tolerance=np.deg2rad(.1))
-                            pe, oe = pose_error(arm.forward(q), target)
-                            if pe > .0002 or oe > np.deg2rad(.1):
-                                raise IKConvergenceError("FK 验证未通过")
-                            row.update(status="ready", position_error_m=pe,
-                                       orientation_error_rad=oe, error="")
-                            row.update({f"q{i+1}": float(v) for i, v in enumerate(q)})
-                            seed = q.copy()
-                            break
-                        except (ValueError, IKConvergenceError) as exc:
-                            row["error"] = str(exc)
+                alternate = middle.copy()
+                alternate[1] = SIGNS[side][1] * (.6 if side == "right" else -.6)
+                for candidate in (seed, middle, alternate):
+                    try:
+                        q = middle.copy() if offset == 0 else arm.inverse(
+                            target, candidate, max_iterations=300,
+                            position_tolerance=.0002, orientation_tolerance=np.deg2rad(.1))
+                        pe, oe = pose_error(arm.forward(q), target)
+                        if pe > .0002 or oe > np.deg2rad(.1):
+                            raise IKConvergenceError("FK 验证未通过")
+                        row.update(status="ready", position_error_m=pe,
+                                   orientation_error_rad=oe, error="")
+                        row.update({f"q{i+1}": float(v) for i, v in enumerate(q)})
+                        seed = q.copy()
+                        break
+                    except (ValueError, IKConvergenceError) as exc:
+                        row["error"] = str(exc)
                 rows.append(row)
                 print(f"{side} key {key}: {row['status']}", flush=True)
     rows.sort(key=lambda r: (r["arm"], r["key"]))

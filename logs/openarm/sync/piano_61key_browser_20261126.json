@@ -1,0 +1,20 @@
+{
+  "score_url": "http://127.0.0.1:8096",
+  "debug_url": "http://127.0.0.1:8097",
+  "keys": 61,
+  "white": 36,
+  "black": 25,
+  "score_white_range": [
+    10,
+    45
+  ],
+  "score_c4": 24,
+  "webgl_stage": true,
+  "contact_audio_events": true,
+  "pause_resume": true,
+  "speed": 1.5,
+  "stop_released": true,
+  "debug_available_points": 23,
+  "debug_c4_target": true,
+  "errors": []
+}

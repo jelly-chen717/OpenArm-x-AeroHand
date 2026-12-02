@@ -1,0 +1,628 @@
+# 《唯一》前奏 | 72 BPM | 4/4 | 4 小节 × 2
+# finger_count = 4
+# midi_start_seconds = 4
+# 左食指 A3 停放；右手独奏，7/8/9/x = 食指/中指/无名指/小指。
+# 十六分音符起拍等距；换腕前按 60 ms，原位按 140 ms。
+left_arm_move(19, 3)
+right_arm_move(28, 3)
+sleep(4)
+
+# 第 1 遍
+# 第 1 小节 | Fadd9
+hand(D,8)  # A4
+sleep(0.14)
+hand(U,8)
+sleep(0.068333)
+hand(D,x)  # C5
+sleep(0.14)
+hand(U,x)
+sleep(0.068334)
+hand(D,8)  # A4
+sleep(0.06)
+hand(U,8)
+right_arm_move(30, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,8)  # C5
+sleep(0.06)
+hand(U,8)
+right_arm_move(32, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,x)  # G5
+sleep(0.06)
+hand(U,x)
+right_arm_move(30, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,8)  # C5
+sleep(0.06)
+hand(U,8)
+right_arm_move(29, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,7)  # A4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # C5
+sleep(0.14)
+hand(U,9)
+sleep(0.068334)
+hand(D,7)  # A4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # C5
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # A4
+sleep(0.06)
+hand(U,7)
+right_arm_move(30, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,8)  # C5
+sleep(0.06)
+hand(U,8)
+right_arm_move(32, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,x)  # G5
+sleep(0.06)
+hand(U,x)
+right_arm_move(30, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,8)  # C5
+sleep(0.06)
+hand(U,8)
+right_arm_move(28, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,8)  # A4
+sleep(0.14)
+hand(U,8)
+sleep(0.068333)
+hand(D,x)  # C5
+sleep(0.14)
+hand(U,x)
+sleep(0.068333)
+# 第 2 小节 | Cmaj7
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068334)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # B4
+sleep(0.06)
+hand(U,9)
+right_arm_move(30, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,x)  # E5
+sleep(0.06)
+hand(U,x)
+right_arm_move(28, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068334)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068334)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # B4
+sleep(0.06)
+hand(U,9)
+right_arm_move(30, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,x)  # E5
+sleep(0.06)
+hand(U,x)
+right_arm_move(28, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068334)
+# 第 3 小节 | Fadd9
+hand(D,8)  # A4
+sleep(0.14)
+hand(U,8)
+sleep(0.068333)
+hand(D,x)  # C5
+sleep(0.14)
+hand(U,x)
+sleep(0.068333)
+hand(D,8)  # A4
+sleep(0.06)
+hand(U,8)
+right_arm_move(30, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,8)  # C5
+sleep(0.06)
+hand(U,8)
+right_arm_move(32, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,x)  # G5
+sleep(0.06)
+hand(U,x)
+right_arm_move(30, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,8)  # C5
+sleep(0.06)
+hand(U,8)
+right_arm_move(29, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,7)  # A4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # C5
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # A4
+sleep(0.14)
+hand(U,7)
+sleep(0.068334)
+hand(D,9)  # C5
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # A4
+sleep(0.06)
+hand(U,7)
+right_arm_move(30, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,8)  # C5
+sleep(0.06)
+hand(U,8)
+right_arm_move(32, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,x)  # G5
+sleep(0.06)
+hand(U,x)
+right_arm_move(30, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,8)  # C5
+sleep(0.06)
+hand(U,8)
+right_arm_move(28, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,8)  # A4
+sleep(0.14)
+hand(U,8)
+sleep(0.068334)
+hand(D,x)  # C5
+sleep(0.14)
+hand(U,x)
+sleep(0.068333)
+# 第 4 小节 | Cmaj7
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068334)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # B4
+sleep(0.06)
+hand(U,9)
+right_arm_move(30, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,x)  # E5
+sleep(0.06)
+hand(U,x)
+right_arm_move(28, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068334)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068334)
+hand(D,9)  # B4
+sleep(0.06)
+hand(U,9)
+right_arm_move(30, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,x)  # E5
+sleep(0.06)
+hand(U,x)
+right_arm_move(28, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068334)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+
+# 第 2 遍
+# 第 5 小节 | Fadd9
+hand(D,8)  # A4
+sleep(0.14)
+hand(U,8)
+sleep(0.068334)
+hand(D,x)  # C5
+sleep(0.14)
+hand(U,x)
+sleep(0.068333)
+hand(D,8)  # A4
+sleep(0.06)
+hand(U,8)
+right_arm_move(30, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,8)  # C5
+sleep(0.06)
+hand(U,8)
+right_arm_move(32, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,x)  # G5
+sleep(0.06)
+hand(U,x)
+right_arm_move(30, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,8)  # C5
+sleep(0.06)
+hand(U,8)
+right_arm_move(29, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,7)  # A4
+sleep(0.14)
+hand(U,7)
+sleep(0.068334)
+hand(D,9)  # C5
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # A4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # C5
+sleep(0.14)
+hand(U,9)
+sleep(0.068334)
+hand(D,7)  # A4
+sleep(0.06)
+hand(U,7)
+right_arm_move(30, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,8)  # C5
+sleep(0.06)
+hand(U,8)
+right_arm_move(32, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,x)  # G5
+sleep(0.06)
+hand(U,x)
+right_arm_move(30, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,8)  # C5
+sleep(0.06)
+hand(U,8)
+right_arm_move(28, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,8)  # A4
+sleep(0.14)
+hand(U,8)
+sleep(0.068333)
+hand(D,x)  # C5
+sleep(0.14)
+hand(U,x)
+sleep(0.068334)
+# 第 6 小节 | Cmaj7
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068334)
+hand(D,9)  # B4
+sleep(0.06)
+hand(U,9)
+right_arm_move(30, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,x)  # E5
+sleep(0.06)
+hand(U,x)
+right_arm_move(28, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068334)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068334)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # B4
+sleep(0.06)
+hand(U,9)
+right_arm_move(30, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,x)  # E5
+sleep(0.06)
+hand(U,x)
+right_arm_move(28, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068334)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+# 第 7 小节 | Fadd9
+hand(D,8)  # A4
+sleep(0.14)
+hand(U,8)
+sleep(0.068333)
+hand(D,x)  # C5
+sleep(0.14)
+hand(U,x)
+sleep(0.068334)
+hand(D,8)  # A4
+sleep(0.06)
+hand(U,8)
+right_arm_move(30, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,8)  # C5
+sleep(0.06)
+hand(U,8)
+right_arm_move(32, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,x)  # G5
+sleep(0.06)
+hand(U,x)
+right_arm_move(30, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,8)  # C5
+sleep(0.06)
+hand(U,8)
+right_arm_move(29, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,7)  # A4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # C5
+sleep(0.14)
+hand(U,9)
+sleep(0.068334)
+hand(D,7)  # A4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # C5
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # A4
+sleep(0.06)
+hand(U,7)
+right_arm_move(30, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,8)  # C5
+sleep(0.06)
+hand(U,8)
+right_arm_move(32, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,x)  # G5
+sleep(0.06)
+hand(U,x)
+right_arm_move(30, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,8)  # C5
+sleep(0.06)
+hand(U,8)
+right_arm_move(28, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,8)  # A4
+sleep(0.14)
+hand(U,8)
+sleep(0.068333)
+hand(D,x)  # C5
+sleep(0.14)
+hand(U,x)
+sleep(0.068333)
+# 第 8 小节 | Cmaj7
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068334)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # B4
+sleep(0.06)
+hand(U,9)
+right_arm_move(30, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,x)  # E5
+sleep(0.06)
+hand(U,x)
+right_arm_move(28, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068334)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068334)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # B4
+sleep(0.06)
+hand(U,9)
+right_arm_move(30, 0.108333)
+sleep(0.108333)
+sleep(0.04)
+hand(D,x)  # E5
+sleep(0.06)
+hand(U,x)
+right_arm_move(28, 0.108334)
+sleep(0.108334)
+sleep(0.04)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068333)
+hand(D,7)  # G4
+sleep(0.14)
+hand(U,7)
+sleep(0.068333)
+hand(D,9)  # B4
+sleep(0.14)
+hand(U,9)
+sleep(0.068334)

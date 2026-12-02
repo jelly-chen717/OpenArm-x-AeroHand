@@ -9,7 +9,9 @@ docs/project/OpenArm防护删除_总纲_20261125.md.
 """
 from contextlib import nullcontext
 from dataclasses import asdict
+import json
 import math
+from pathlib import Path
 import struct
 from threading import Lock
 import time
@@ -25,12 +27,14 @@ from openarm_driver import DEFAULT_KD, DEFAULT_KP, DriverError, LIMITS, motor_ty
 from openarm_execution import PcanTransport, rated_limits
 from openarm_joint_mapping import CONVENTION_VERSION, LIMIT_TOLERANCE, finite
 from openarm_monitor_modes import MODE_CODES, position_frame, velocity_frame
-from openarm_piano_wrist import US_PER_S, WristTrajectory
-from openarm_start_pose import return_start_steps, return_zero_steps, start_pose_step, zero_step
+from openarm_piano_wrist import FixedWristCompiler, WristPath, WristTrajectory, held_point
+from openarm_start_pose import (START_DEG, PoseStep, return_start_steps,
+                               return_zero_steps, start_pose_step, zero_step)
 from openarm_trajectory import CoordinatedTrajectory, Trajectory
 
 SIDES = ("left", "right")
 KEYS = tuple((side, joint) for side in SIDES for joint in range(1, 8))
+DROP_PROBE = Path(__file__).resolve().parents[1] / 'configs/openarm_drop_probe.json'
 START_ERROR = .01  # Model rad, only used to size the per-axis travel allowance.
 TRAVEL_MARGIN = .05  # Model rad beyond the planned displacement.
 MAX_ACCELERATION = 1.  # Model rad/s², planning reference recorded in the request.
@@ -130,6 +134,7 @@ class MotionPlanner:
         self.plan_lock = Lock()
         # Keep multi-start solves off the lock used by execution revalidation.
         self.kinematics_lock = Lock()
+        self.wrist_compiler = FixedWristCompiler(self.arms, self.kinematics_lock)
         self.feedback_lock = Lock()
 
     def endpoints(self, positions):
@@ -298,7 +303,7 @@ class MotionPlanner:
     def _validate(self, plan, current):
         goal, keys = plan["goal"], plan["keys"]
         # Rebasing a loaded holding axis on its encoder would release its position error.
-        start = current | plan.get("hold_targets", {})
+        start = current | plan.get("hold_targets", {}) | plan.get("piano_start_targets", {})
         plan["start"] = start
         steps = plan.get("steps")
         if steps:
@@ -340,8 +345,8 @@ class MotionPlanner:
             request["arm_points"] = {arm.keys[0][0]: [dict(t=t, q=list(q)) for t, q in arm.points]
                                      for arm in arms}
             request["wrist_profiles"] = {
-                arm.keys[0][0]: [dict(start_s=t, **asdict(profile)) for t, profile in arm.profiles.items()]
-                for arm in arms if isinstance(arm, WristTrajectory) and arm.profiles}
+                arm.keys[0][0]: [move.metadata() for move in arm.transfers.values()]
+                for arm in arms if isinstance(arm, WristTrajectory) and arm.transfers}
         plan["trajectory"] = trajectory
         plan["travel"] = {key: max(abs(point[index]-start[key]) for _, point in points)
                           for index, key in enumerate(keys)}
@@ -349,7 +354,6 @@ class MotionPlanner:
 
     def _wrist_curves(self, plan, approach):
         duration = approach[-1][0]
-        intro_us = round(duration * US_PER_S)
         arms = []
         for side in SIDES:
             indices = [i for i, key in enumerate(plan["keys"]) if key[0] == side]
@@ -362,18 +366,8 @@ class MotionPlanner:
                 arms.append(Trajectory(plan["request_id"], keys, tuple(points), 0.))
                 continue
             points.extend((duration + t, tuple(math.radians(deg) for deg in q)) for t, q in path.points[1:])
-            profiles = {}
-            if path.approach is not None:
-                profiles[approach[-3][0]] = path.approach
-            faster = []
-            for move in path.transfers:
-                if move.profile is None:
-                    continue
-                start = duration + (move.start_us - intro_us) / US_PER_S
-                profiles[start] = move.profile
-                if move.profile.speed_override:
-                    faster.append((start, move.press_us / US_PER_S, move.profile.speed_override))
-            arms.append(WristTrajectory(plan["request_id"], keys, tuple(points), 0., profiles, tuple(faster)))
+            transfers = {move.start_us: move for move in (*path.preparation, *path.transfers)}
+            arms.append(WristTrajectory(plan["request_id"], keys, tuple(points), 0., transfers))
         return tuple(arms)
 
     def _prepare_steps(self, steps, current, *, holding, source, side_paths=None):
@@ -387,9 +381,14 @@ class MotionPlanner:
                                    for j, q in enumerate(degrees, 1) if q is not None})
                 full_steps.append((step.name, step.duration_s, target))
             goal = dict(full_steps[-1][2])
+            piano_start_targets = {}
             if side_paths:
                 goal.update({(side, j): math.radians(deg) for side, path in side_paths.items()
+                             if path.points
                              for j, deg in enumerate(path.points[-1][1], 1)})
+                piano_start_targets = {(side, j): math.radians(deg) for side, path in side_paths.items()
+                                       for move in path.preparation if move.start_us == 0
+                                       for j, deg in enumerate(move.profile.source.deg, 1)}
             if holding is not None:
                 goal = dict(holding) | goal
             keys = tuple(key for key in KEYS if key in goal
@@ -412,7 +411,8 @@ class MotionPlanner:
             plan = dict(request_id=uuid.uuid4().hex, goal=goal, keys=keys,
                         duration=sum(seconds for _, seconds, _ in full_steps),
                         velocity=speed, hold_targets=hold_targets, steps=full_steps,
-                        commanded=commanded, notice=notice, source=source, side_paths=side_paths)
+                        commanded=commanded, notice=notice, source=source, side_paths=side_paths,
+                        piano_start_targets=piano_start_targets)
             plan["trajectory"], request = self._validate(plan, current)
         return plan, request
 
@@ -436,22 +436,80 @@ class MotionPlanner:
         return self._prepare_steps((zero_step(),), current, holding=holding,
                                    source="zero-pose")
 
+    def prepare_drop_probe(self, current, *, holding=None, delays=None):
+        """Left-wrist drop probe played from the piano origin.
+
+        Poses come from configs/openarm_drop_probe.json so the console needs no
+        IK at run time and the same numbers can be replayed offline. All heights
+        are offsets above the origin plane, and the only descent is the slow one
+        to ``floor_mm``, so no fast move can reach the keys. The right arm is
+        left out of the step list, so it is held at its measured pose.
+        """
+        probe = json.loads(DROP_PROBE.read_text(encoding="utf8"))
+        if probe.get("schema") != 2:
+            raise ValueError("下探检验配置版本不符，请先运行 drop_steps config 重新生成。")
+        chosen = (tuple(float(d) for d in delays) if delays is not None
+                  else tuple(float(d) for d in probe["delays_s"]))
+        if not chosen or min(chosen) <= 0 or max(chosen) > 30:
+            raise ValueError("每个延时须在 0–30 秒之间。")
+        hold, lift = float(probe["hold_s"]), float(probe["lift_s"])
+        descend = float(probe["descend_s"])
+        sweep_mm, floor_mm = float(probe["sweep_mm"]), float(probe["floor_mm"])
+        if not 0 < floor_mm < sweep_mm:
+            raise ValueError("高度须满足 0 < 下限 < 扫描面。")
+        poses = {name: tuple(float(v) for v in q) for name, q in probe["left_deg"].items()}
+        rest = (None,) * 7
+        origin, sweep, floor = poses["origin"], poses["sweep"], poses["floor"]
+        point, goal = poses["point"], poses["goal"]
+        steps = [PoseStep(f"原位保持（钢琴原位 {probe['origin']}）", rest, origin, hold),
+                 PoseStep(f"抬到扫描面 +{sweep_mm:g} mm", rest, sweep, lift),
+                 PoseStep("扫描面保持", rest, sweep, hold),
+                 PoseStep(f"就位 {probe['point']}（扫描面）", rest, point, lift),
+                 PoseStep("就位保持", rest, point, hold)]
+        for index, delay in enumerate(chosen, 1):
+            steps.append(PoseStep(f"第{index}组 {probe['point']}→{probe['goal']} {delay:g} s",
+                                  rest, goal, delay))
+            steps.append(PoseStep(f"第{index}组到位保持", rest, goal, hold))
+            steps.append(PoseStep(f"第{index}组 {probe['goal']}→{probe['point']} {delay:g} s",
+                                  rest, point, delay))
+            steps.append(PoseStep(f"第{index}组返回保持", rest, point, hold))
+        steps.extend((PoseStep(f"下探到下限 +{floor_mm:g} mm（慢速）", rest, floor, descend),
+                      PoseStep("下限保持", rest, floor, hold),
+                      PoseStep(f"回扫描面 +{sweep_mm:g} mm", rest, sweep, lift),
+                      PoseStep("收尾保持", rest, sweep, hold)))
+        plan, request = self._prepare_steps(steps, current, holding=holding, source="drop-probe")
+        request["drop_probe"] = {key: probe[key] for key in
+                                 ("schema", "origin", "point", "goal", "sweep_mm",
+                                  "floor_mm", "origin_z_mm", "hold_s", "points_sha256")}
+        request["drop_probe"]["delays_s"] = list(chosen)
+        return plan, request
+
     def prepare_piano_trial(self, payload, current, held_plan):
         if payload.get("mode") == "piano-performance":
             from openarm_piano_performance import compile_performance
             steps, info, fingers, side_paths = compile_performance(
-                payload.get("score_id"), held_plan, self.mappings)
+                payload.get("score_id"), held_plan, self.mappings, compile_curve=self.wrist_compiler)
         else:
             from openarm_piano_trial import compile_trial
-            steps, info, fingers, side_paths = compile_trial(payload, held_plan, self.mappings)
+            steps, info, fingers, side_paths = compile_trial(
+                payload, held_plan, self.mappings, compile_curve=self.wrist_compiler)
         holding = held_plan["goal"] if held_plan else None
         plan, request = self._prepare_steps(steps, current, holding=holding, source="piano-trial", side_paths=side_paths)
         plan.update(piano_trial=info, trial_fingers=fingers)
         return plan, request
 
     def prepare_piano_origin(self, current, *, holding):
-        from openarm_piano_origin import origin_step
-        return self._prepare_steps((origin_step(),), current, holding=holding, source="piano-origin")
+        from openarm_piano_origin import load_origin, origin_step
+        from openarm_piano_performance import preparation_moves
+
+        points, anchors, digest = load_origin()
+        start = origin_step(anchors)
+        sources = {side: held_point(points[side], side, holding or {}) for side in SIDES}
+        duration, moves = preparation_moves(sources, anchors, (points, anchors, digest),
+                                            self.mappings, 0, start.duration_s, self.wrist_compiler)
+        step = PoseStep(start.name, start.right_deg, start.left_deg, duration)
+        paths = {side: WristPath(preparation=(move,)) for side, move in moves.items()}
+        return self._prepare_steps((step,), current, holding=holding, source="piano-origin", side_paths=paths)
 
 
 class MonitorTransport(PcanTransport):

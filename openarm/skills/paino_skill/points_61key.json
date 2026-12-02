@@ -1,0 +1,58 @@
+{
+  "coordinate_convention": "unified-forward-inward-v1-20261116",
+  "calibration": {
+    "numbering": "white_1_based",
+    "white_pitch_m": 0.0225,
+    "steps_each_direction": 14,
+    "anchor_keys": {
+      "left": 13,
+      "right": 15
+    },
+    "reference_fingers": {
+      "left": "左手食指",
+      "right": "右手食指"
+    },
+    "center_q_rad": {
+      "left": [
+        0.5174685716629028,
+        0.031167102977633476,
+        0.013448774814605713,
+        0.7871818542480469,
+        0.012594299390912056,
+        -0.03152266517281532,
+        0.265715092420578
+      ],
+      "right": [
+        0.8009306788444519,
+        0.1745326668024063,
+        -0.8060904145240784,
+        0.3445650041103363,
+        0.6364230513572693,
+        -0.25838613510131836,
+        0.48034924268722534
+      ]
+    },
+    "regions": {
+      "left": [
+        1,
+        14
+      ],
+      "right": [
+        15,
+        36
+      ]
+    },
+    "central_c_key": 15,
+    "notes": "C2 起算的仿真白键定位。原位使用 V1/Aero 几何的食指悬停解。",
+    "white_key_count": 36,
+    "coordinate_convention": "unified-forward-inward-v1-20261116"
+  },
+  "csv_sha256": "4ebf0a73be088a39c7194d6c8c5bb3df130d92edc603188619489a24c26eda5c",
+  "calibration_sha256": "2f2d2adc983091bd7cd6de27d493e51254068bd15226c7cd8afea77228eb8b29",
+  "scene_sha256": "85ad4aabdce381ff5f2f5c17aa1765fed957b6efa9d061c6a6800059321c5c31",
+  "counts": {
+    "right": 13,
+    "left": 10
+  },
+  "collision_checked": false
+}

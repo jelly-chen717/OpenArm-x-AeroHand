@@ -2,7 +2,9 @@
 'use strict';
 const $=id=>document.getElementById(id),assets=JSON.parse($('assets').textContent),library=assets.songs;
 const whites=Array.from({length:88},(_,i)=>i+21).filter(m=>[0,2,4,5,7,9,11].includes(m%12));
-const keyboardRange = { minMidi: 21, maxMidi: 108, firstWhite: 1, lastWhite: 52, whiteCount: 52 };
+const keyboardRange = assets.keyboardRange ?? { minMidi: 21, maxMidi: 108, firstWhite: 1, lastWhite: 52, whiteCount: 52, keyCount: 88, noteRange: 'A0–C8' };
+$('stage').style.setProperty('--piano-white-keys', keyboardRange.whiteCount);
+$('keyboardRangeLabel').textContent = keyboardRange.noteRange + ' · ' + keyboardRange.keyCount + ' 键';
 const seq={left:'1234',right:'789x'},MAX=86400000000;
 const number='[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?';
 const moveRE=new RegExp('^(left|right)_arm_move\\(\\s*([+-]?\\d+)\\s*,\\s*('+number+')\\s*\\)$'),sleepRE=new RegExp('^sleep\\(\\s*('+number+')\\s*\\)$');
@@ -21,7 +23,7 @@ function parseScore(text){
  text.replace(/^\uFEFF/,'').split(/\r?\n/).forEach((raw,i)=>{const s=raw.split('#')[0].trim();if(!s)return;
  try{let m;if((m=s.match(sleepRE))){t+=micros(m[1]);if(t>MAX)throw Error('总时间超过 24 小时');return;}
  if((m=s.match(moveRE))){const side=m[1],k=Number(m[2]),dt=micros(m[3],true),lo=side==='left'?keyboardRange.firstWhite:24,hi=side==='left'?20:keyboardRange.lastWhite-3;
- if(!Number.isSafeInteger(k)||k<lo||k>hi)throw Error(side+' 四指覆盖超出 A0–C8 音域，index 应为 '+lo+'–'+hi);
+ if(!Number.isSafeInteger(k)||k<lo||k>hi)throw Error(side+' 四指超出 '+keyboardRange.noteRange+' 键盘或分手范围，曲谱 index 应为 '+lo+'–'+hi);
  if(end[side]>t)throw Error('该侧移动尚未完成');if([...held.keys()].some(f=>seq[side].includes(f)))throw Error('移动前必须抬起该侧全部手指');
  if(t+dt>MAX)throw Error('移动结束超过 24 小时');index[side]=k;end[side]=t+dt;actions.push({kind:'move',side,index:k,time:t,duration:dt});
  }else if((m=s.match(/^hand\(\s*([DU])\s*,\s*([0-9x]+)\s*\)$/))){const direction=m[1],chars=[...m[2]],fingers=[];

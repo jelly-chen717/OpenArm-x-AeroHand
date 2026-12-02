@@ -169,10 +169,11 @@ class PianoPerformance:
             return self.pose_cache[cache_key]
         baseline = np.array(self.calibration["center_q_rad"][side])
         error = ""
+        is_black = midi % 12 not in WHITE_PITCHES
         # A small wrist-pitch change can reach raised black keys while keeping
         # fingers facing forward. Every candidate still uses official V1 IK.
         candidates = [(pitch, .012) for pitch in (0., .18, -.18, .35, -.35)]
-        if midi % 12 not in WHITE_PITCHES:
+        if is_black:
             # A lower piano may put the original black-key target just beyond
             # reach. Retry 2 mm closer to the player, still on the key surface.
             candidates.extend((pitch, .014) for pitch in (.18, 0., -.18))
@@ -183,6 +184,17 @@ class PianoPerformance:
                 self.engine.arms[side]._joints(seed)
                 result = self._solve_play_basis(side, finger, midi, seed, hover_offset=hover_offset,
                                                 black_front_offset=black_front_offset)
+                self.pose_cache[cache_key] = result
+                return result
+            except (RuntimeError, ValueError) as exc:
+                error = str(exc)
+        if is_black and midi - 1 in self.midis:
+            try:
+                # The adjacent white-key solution gives a useful wrist seed
+                # when the shortened keyboard moves the black key laterally.
+                seed, _ = self.play_target(side, finger, midi - 1, hover_offset=hover_offset)
+                result = self._solve_play_basis(side, finger, midi, seed, hover_offset=hover_offset,
+                                                black_front_offset=.021)
                 self.pose_cache[cache_key] = result
                 return result
             except (RuntimeError, ValueError) as exc:
@@ -244,7 +256,8 @@ class PianoPerformance:
             raise ValueError("动作执行中，请完成或停止后再弹奏")
         midi, side, finger = request.get("midi"), request.get("arm", "auto"), request.get("finger", "index")
         if isinstance(midi, bool) or not isinstance(midi, int) or midi not in self.midis:
-            raise ValueError("音符必须为 MIDI 21–108（A0–C8）")
+            raise ValueError(f"音符必须为 MIDI {min(self.midis)}–{max(self.midis)}"
+                             f"（{self.layout[0]['note']}–{self.layout[-1]['note']}）")
         if side == "auto":
             side = "left" if midi < 60 else "right"
         if side not in e.SIDES or finger not in FINGERS:

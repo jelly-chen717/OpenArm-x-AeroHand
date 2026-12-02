@@ -1,6 +1,6 @@
 {
   "numbering": "white_1_based",
-  "white_pitch_m": 0.0235,
+  "white_pitch_m": 0.0225,
   "steps_each_direction": 14,
   "anchor_keys": {
     "right": 24,

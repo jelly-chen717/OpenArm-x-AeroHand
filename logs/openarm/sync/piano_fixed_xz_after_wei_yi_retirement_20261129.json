@@ -1,0 +1,3029 @@
+{
+  "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+  "controller_tick_s": 0.04,
+  "simulation_config": null,
+  "origin_notes": {
+    "left": "A3",
+    "right": "C4"
+  },
+  "non_score_files": [
+    "唯一（G3-G4 固定双手·72 BPM·两遍）.txt",
+    "处理汇总.txt"
+  ],
+  "controller_failures": [],
+  "simulation_failures": [],
+  "scores": {
+    "jin": {
+      "score": "槿（实琴分手·主旋律）.txt",
+      "score_sha256": "44c94466f888f5d12ea76506d5b7fca177be764e0c034a1a8f7bdf34f716bae4",
+      "source": {
+        "arm_moves": {
+          "left": 4,
+          "right": 6
+        },
+        "finger_codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "7",
+          "8",
+          "9",
+          "x"
+        ],
+        "source_first_press_us": 7250000,
+        "source_leading_rest_us": 3250000,
+        "score_duration_from_first_press_us": 228750000
+      },
+      "source_notes": 441,
+      "played_notes": 441,
+      "speed": 0.8,
+      "first_wrist_targets": {
+        "left": {
+          "note": "B3",
+          "physical_key": 14,
+          "xyz_mm": [
+            250.19,
+            33.6,
+            -175.0
+          ],
+          "joints_deg": [
+            14.139935313162207,
+            9.999985194940935,
+            21.073297051908938,
+            82.56331985692496,
+            -2.3064872211518406,
+            -6.29622077551361,
+            7.057191787738594
+          ]
+        },
+        "right": {
+          "note": "C4",
+          "physical_key": 15,
+          "xyz_mm": [
+            250.25,
+            -55.0,
+            -170.0
+          ],
+          "joints_deg": [
+            13.755877191226974,
+            5.991614829098551,
+            -19.940344545974952,
+            86.39544530208481,
+            -6.456706315346814,
+            -20.030547439248725,
+            -0.3889270596376726
+          ]
+        }
+      },
+      "wait_s": 2.0,
+      "prepare_s": 8.25,
+      "pause_times_us": [
+        115750000,
+        128250000,
+        160000000,
+        160000000,
+        160000000,
+        160000000
+      ],
+      "first_attack": {
+        "time_us": 8250000,
+        "notes": [
+          {
+            "side": "left",
+            "midi": 57,
+            "note": "A3"
+          }
+        ]
+      },
+      "expected_first_attack": {
+        "time_us": 8250000,
+        "notes": [
+          {
+            "side": "left",
+            "midi": 57,
+            "note": "A3"
+          }
+        ]
+      },
+      "controller_matches": true,
+      "notes_at_unreachable_index_keys": [],
+      "skipped_notes": [],
+      "scheduled_replay": {
+        "wrist_moves": {
+          "left": 3,
+          "right": 5
+        },
+        "overlapping_notes": 88,
+        "same_hand_moves_during_hold": 0,
+        "opposite_hand_moves_during_hold": 4,
+        "incidents": [],
+        "wrong_notes": [],
+        "missing_notes": [],
+        "extra_notes": [],
+        "release_mismatches": []
+      },
+      "controller_tick_replay": {
+        "wrist_moves": {
+          "left": 3,
+          "right": 5
+        },
+        "overlapping_notes": 88,
+        "same_hand_moves_during_hold": 0,
+        "opposite_hand_moves_during_hold": 4,
+        "incidents": [],
+        "wrong_notes": [],
+        "missing_notes": [],
+        "extra_notes": [],
+        "release_mismatches": []
+      },
+      "mujoco_contacts": null,
+      "fixed_xz": {
+        "passed": true,
+        "samples": 308,
+        "missing_transfers": [],
+        "cases": {
+          "left A3→B3": {
+            "source": "A3",
+            "target": "B3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              56.1,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              33.6,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              0.00021098456667800747,
+              0.00019296974243587783,
+              0.00024946467510744696
+            ],
+            "max_orientation_error_deg": 6.99677791026038e-05,
+            "max_knot_step_deg": 1.1529365188675342,
+            "min_joint_margin_deg": 3.6684751784824756e-07,
+            "occurrences": 2,
+            "samples": 82,
+            "spans_s": [
+              3.0,
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              0.0002110286920355975,
+              0.0001929253783075069,
+              0.0002484821658015335
+            ],
+            "command_orientation_error_deg": 7.007188238752715e-05,
+            "joint_margin_rad": 6.402697039220584e-09
+          },
+          "left B3→A3": {
+            "source": "B3",
+            "target": "A3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              33.6,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              56.1,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              0.00021148138444004871,
+              0.00020621368827278275,
+              0.00025818976396863036
+            ],
+            "max_orientation_error_deg": 7.038326837873804e-05,
+            "max_knot_step_deg": 1.1533843231449932,
+            "min_joint_margin_deg": 3.6684751784824756e-07,
+            "occurrences": 1,
+            "samples": 4,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              5.122971717241853e-05,
+              7.427618080413367e-05,
+              5.1597898561794864e-05
+            ],
+            "command_orientation_error_deg": 2.7953753927588597e-05,
+            "joint_margin_rad": 6.402697039220584e-09
+          },
+          "right C4→A4": {
+            "source": "C4",
+            "target": "A4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -55.0,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -167.5,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 24,
+            "fk_samples": 185,
+            "max_error_xyz_mm": [
+              0.0011071596087504076,
+              0.0005786315722673407,
+              0.004721225205258861
+            ],
+            "max_orientation_error_deg": 0.0013052722034216672,
+            "max_knot_step_deg": 0.7120216077644418,
+            "min_joint_margin_deg": 4.008370732689902,
+            "occurrences": 2,
+            "samples": 204,
+            "spans_s": [
+              4.0
+            ],
+            "command_error_xyz_mm": [
+              0.0010909532134633082,
+              0.0005832148775084534,
+              0.0046887471619072585
+            ],
+            "command_orientation_error_deg": 0.0012935569566953904,
+            "joint_margin_rad": 0.06995926692601628
+          },
+          "right A4→C4": {
+            "source": "A4",
+            "target": "C4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -167.5,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -55.0,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 24,
+            "fk_samples": 185,
+            "max_error_xyz_mm": [
+              0.0011074969972071358,
+              0.0005786797464679694,
+              0.00472072933337131
+            ],
+            "max_orientation_error_deg": 0.0013050007684329147,
+            "max_knot_step_deg": 0.7126653530937155,
+            "min_joint_margin_deg": 4.008370732689902,
+            "occurrences": 1,
+            "samples": 8,
+            "spans_s": [
+              0.257794
+            ],
+            "command_error_xyz_mm": [
+              0.0006307235390465848,
+              0.00046297822225938035,
+              0.0029960234737984592
+            ],
+            "command_orientation_error_deg": 0.0008102487333986301,
+            "joint_margin_rad": 0.06995926692601628
+          },
+          "right C4→D4": {
+            "source": "C4",
+            "target": "D4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -55.0,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -77.5,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              3.4391387316645705e-05,
+              0.00010384682246922239,
+              0.0001817456865467193
+            ],
+            "max_orientation_error_deg": 7.979929560716075e-05,
+            "max_knot_step_deg": 0.6619951678491527,
+            "min_joint_margin_deg": 4.008370732689902,
+            "occurrences": 1,
+            "samples": 5,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              2.9400509930610497e-05,
+              8.035960976826573e-05,
+              9.003306649901788e-05
+            ],
+            "command_orientation_error_deg": 4.575462106612767e-05,
+            "joint_margin_rad": 0.06995926692601628
+          },
+          "right D4→C4": {
+            "source": "D4",
+            "target": "C4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -77.5,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -55.0,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              3.4586323437224564e-05,
+              0.00010445201002085014,
+              0.0001836614663943692
+            ],
+            "max_orientation_error_deg": 7.945142504721018e-05,
+            "max_knot_step_deg": 0.6620126702089009,
+            "min_joint_margin_deg": 4.008370732689902,
+            "occurrences": 1,
+            "samples": 5,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              3.243584941969857e-05,
+              6.277456738956744e-05,
+              6.298919038272288e-05
+            ],
+            "command_orientation_error_deg": 3.9532577923636065e-05,
+            "joint_margin_rad": 0.06995926692601628
+          }
+        },
+        "min_simultaneous_wrist_distance_mm": 88.74101590248557
+      }
+    },
+    "jin-chorus": {
+      "score": "槿（实琴分手·副歌纯旋律）.txt",
+      "score_sha256": "5af3a3cea13b5c48c11ba4300f906c446aa9a5b2d735a9bf807091dbde83b70b",
+      "source": {
+        "arm_moves": {
+          "left": 1,
+          "right": 2
+        },
+        "finger_codes": [
+          "8",
+          "9"
+        ],
+        "source_first_press_us": 4250000,
+        "source_leading_rest_us": 250000,
+        "score_duration_from_first_press_us": 31750000
+      },
+      "source_notes": 74,
+      "played_notes": 74,
+      "speed": 1.0,
+      "first_wrist_targets": {
+        "left": {
+          "note": "A3",
+          "physical_key": 13,
+          "xyz_mm": [
+            250.19,
+            56.1,
+            -175.0
+          ],
+          "joints_deg": [
+            12.241551681475215,
+            9.539849010935516,
+            15.60628898927838,
+            85.49995286038278,
+            -1.4803991063706587,
+            -0.5913992397224,
+            5.85366635220545
+          ]
+        },
+        "right": {
+          "note": "A4",
+          "physical_key": 20,
+          "xyz_mm": [
+            250.25,
+            -167.5,
+            -170.0
+          ],
+          "joints_deg": [
+            10.569010816015636,
+            -9.732696840829886,
+            -5.642914888949183,
+            91.99350932696228,
+            8.265935914684452,
+            -5.7569956966744975,
+            0.4766747400286644
+          ]
+        }
+      },
+      "wait_s": 2.0,
+      "prepare_s": 9.25,
+      "pause_times_us": [],
+      "first_attack": {
+        "time_us": 9250000,
+        "notes": [
+          {
+            "side": "right",
+            "midi": 72,
+            "note": "C5"
+          }
+        ]
+      },
+      "expected_first_attack": {
+        "time_us": 9250000,
+        "notes": [
+          {
+            "side": "right",
+            "midi": 72,
+            "note": "C5"
+          }
+        ]
+      },
+      "controller_matches": true,
+      "notes_at_unreachable_index_keys": [],
+      "skipped_notes": [],
+      "scheduled_replay": {
+        "wrist_moves": {
+          "left": 0,
+          "right": 1
+        },
+        "overlapping_notes": 9,
+        "same_hand_moves_during_hold": 0,
+        "opposite_hand_moves_during_hold": 0,
+        "incidents": [],
+        "wrong_notes": [],
+        "missing_notes": [],
+        "extra_notes": [],
+        "release_mismatches": []
+      },
+      "controller_tick_replay": {
+        "wrist_moves": {
+          "left": 0,
+          "right": 1
+        },
+        "overlapping_notes": 9,
+        "same_hand_moves_during_hold": 0,
+        "opposite_hand_moves_during_hold": 0,
+        "incidents": [],
+        "wrong_notes": [],
+        "missing_notes": [],
+        "extra_notes": [],
+        "release_mismatches": []
+      },
+      "mujoco_contacts": null,
+      "fixed_xz": {
+        "passed": true,
+        "samples": 102,
+        "missing_transfers": [],
+        "cases": {
+          "right C4→A4": {
+            "source": "C4",
+            "target": "A4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -55.0,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -167.5,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 24,
+            "fk_samples": 185,
+            "max_error_xyz_mm": [
+              0.0011071596087504076,
+              0.0005786315722673407,
+              0.004721225205258861
+            ],
+            "max_orientation_error_deg": 0.0013052722034216672,
+            "max_knot_step_deg": 0.7120216077644418,
+            "min_joint_margin_deg": 4.008370732689902,
+            "occurrences": 1,
+            "samples": 102,
+            "spans_s": [
+              4.0
+            ],
+            "command_error_xyz_mm": [
+              0.0010409077086137586,
+              0.0005741267825101204,
+              0.004524133251948115
+            ],
+            "command_orientation_error_deg": 0.0012443966898500324,
+            "joint_margin_rad": 0.06995926692601628
+          }
+        },
+        "min_simultaneous_wrist_distance_mm": 111.21247220996236
+      }
+    },
+    "jin-chords": {
+      "score": "槿（实琴分手·纯和弦）.txt",
+      "score_sha256": "819db105decb7132de98043416333d5155549f7a90bef283d17cf2de7f6e82de",
+      "source": {
+        "arm_moves": {
+          "left": 38,
+          "right": 55
+        },
+        "finger_codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "7",
+          "8",
+          "9",
+          "x"
+        ],
+        "source_first_press_us": 4000000,
+        "source_leading_rest_us": 0,
+        "score_duration_from_first_press_us": 308000000
+      },
+      "source_notes": 1300,
+      "played_notes": 1300,
+      "speed": 1.0,
+      "first_wrist_targets": {
+        "left": {
+          "note": "A3",
+          "physical_key": 13,
+          "xyz_mm": [
+            250.19,
+            56.1,
+            -175.0
+          ],
+          "joints_deg": [
+            12.241551681475215,
+            9.539849010935516,
+            15.60628898927838,
+            85.49995286038278,
+            -1.4803991063706587,
+            -0.5913992397224,
+            5.85366635220545
+          ]
+        },
+        "right": {
+          "note": "C4",
+          "physical_key": 15,
+          "xyz_mm": [
+            250.25,
+            -55.0,
+            -170.0
+          ],
+          "joints_deg": [
+            13.755877191226974,
+            5.991614829098551,
+            -19.940344545974952,
+            86.39544530208481,
+            -6.456706315346814,
+            -20.030547439248725,
+            -0.3889270596376726
+          ]
+        }
+      },
+      "wait_s": 2.0,
+      "prepare_s": 5.25,
+      "pause_times_us": [
+        12000000,
+        12000000,
+        12000000,
+        12000000,
+        16000000,
+        24000000,
+        24000000,
+        24000000,
+        24000000,
+        40000000,
+        40000000,
+        40000000,
+        40000000,
+        56000000,
+        56000000,
+        56000000,
+        56000000,
+        72000000,
+        72000000,
+        72000000,
+        72000000,
+        88000000,
+        88000000,
+        88000000,
+        88000000,
+        104000000,
+        104000000,
+        104000000,
+        104000000,
+        120000000,
+        120000000,
+        120000000,
+        120000000,
+        136000000,
+        136000000,
+        136000000,
+        136000000,
+        152000000,
+        152000000,
+        152000000,
+        152000000,
+        168000000,
+        168000000,
+        168000000,
+        168000000,
+        184000000,
+        184000000,
+        184000000,
+        184000000,
+        200000000,
+        216000000,
+        216000000,
+        216000000,
+        216000000,
+        236000000,
+        236000000,
+        236000000,
+        236000000,
+        240000000,
+        244000000,
+        252000000,
+        252000000,
+        252000000,
+        252000000,
+        256000000,
+        260000000,
+        268000000,
+        268000000,
+        268000000,
+        268000000,
+        272000000,
+        276000000,
+        284000000,
+        284000000,
+        284000000,
+        284000000,
+        288000000,
+        292000000
+      ],
+      "first_attack": {
+        "time_us": 5250000,
+        "notes": [
+          {
+            "side": "left",
+            "midi": 53,
+            "note": "F3"
+          },
+          {
+            "side": "left",
+            "midi": 57,
+            "note": "A3"
+          },
+          {
+            "side": "right",
+            "midi": 60,
+            "note": "C4"
+          },
+          {
+            "side": "right",
+            "midi": 64,
+            "note": "E4"
+          }
+        ]
+      },
+      "expected_first_attack": {
+        "time_us": 5250000,
+        "notes": [
+          {
+            "side": "left",
+            "midi": 53,
+            "note": "F3"
+          },
+          {
+            "side": "left",
+            "midi": 57,
+            "note": "A3"
+          },
+          {
+            "side": "right",
+            "midi": 60,
+            "note": "C4"
+          },
+          {
+            "side": "right",
+            "midi": 64,
+            "note": "E4"
+          }
+        ]
+      },
+      "controller_matches": true,
+      "notes_at_unreachable_index_keys": [],
+      "skipped_notes": [],
+      "scheduled_replay": {
+        "wrist_moves": {
+          "left": 37,
+          "right": 54
+        },
+        "overlapping_notes": 606,
+        "same_hand_moves_during_hold": 0,
+        "opposite_hand_moves_during_hold": 0,
+        "incidents": [],
+        "wrong_notes": [],
+        "missing_notes": [],
+        "extra_notes": [],
+        "release_mismatches": []
+      },
+      "controller_tick_replay": {
+        "wrist_moves": {
+          "left": 37,
+          "right": 54
+        },
+        "overlapping_notes": 606,
+        "same_hand_moves_during_hold": 0,
+        "opposite_hand_moves_during_hold": 0,
+        "incidents": [],
+        "wrong_notes": [],
+        "missing_notes": [],
+        "extra_notes": [],
+        "release_mismatches": []
+      },
+      "mujoco_contacts": null,
+      "fixed_xz": {
+        "passed": true,
+        "samples": 2308,
+        "missing_transfers": [],
+        "cases": {
+          "left A3→G3": {
+            "source": "A3",
+            "target": "G3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              56.1,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              78.6,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              3.337477031095659e-05,
+              0.00011082179312182916,
+              0.00015542693435577348
+            ],
+            "max_orientation_error_deg": 6.310998696625175e-05,
+            "max_knot_step_deg": 0.6215796578697179,
+            "min_joint_margin_deg": 0.46013655085293687,
+            "occurrences": 1,
+            "samples": 5,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              2.336966201710311e-05,
+              0.00011119645209589635,
+              0.00013810356577437233
+            ],
+            "command_orientation_error_deg": 6.338658429000641e-05,
+            "joint_margin_rad": 0.00803089782115407
+          },
+          "left G3→A3": {
+            "source": "G3",
+            "target": "A3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              78.6,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              56.1,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              3.359036230676793e-05,
+              0.00011198326534156422,
+              0.00015477173224098806
+            ],
+            "max_orientation_error_deg": 6.301751807121513e-05,
+            "max_knot_step_deg": 0.6215548984339766,
+            "min_joint_margin_deg": 0.46013655085293687,
+            "occurrences": 1,
+            "samples": 5,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              2.3120587968605832e-05,
+              0.00010994593510815776,
+              0.000142883932511495
+            ],
+            "command_orientation_error_deg": 6.273929367455696e-05,
+            "joint_margin_rad": 0.00803089782115407
+          },
+          "left A3→D3": {
+            "source": "A3",
+            "target": "D3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              56.1,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              146.1,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 19,
+            "fk_samples": 145,
+            "max_error_xyz_mm": [
+              0.0004459794534454886,
+              0.00015178453018194205,
+              0.0016638768151437944
+            ],
+            "max_orientation_error_deg": 0.00043914849860441854,
+            "max_knot_step_deg": 0.693433247938252,
+            "min_joint_margin_deg": 0.46013655085293687,
+            "occurrences": 18,
+            "samples": 126,
+            "spans_s": [
+              0.199772
+            ],
+            "command_error_xyz_mm": [
+              0.0002186530423102795,
+              0.00015080159869995668,
+              0.000860417316459916
+            ],
+            "command_orientation_error_deg": 0.00022800072779302145,
+            "joint_margin_rad": 0.00803089782115407
+          },
+          "left D3→A3": {
+            "source": "D3",
+            "target": "A3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              146.1,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              56.1,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 19,
+            "fk_samples": 145,
+            "max_error_xyz_mm": [
+              0.0004452875746778773,
+              0.00015336040143409946,
+              0.0016648179140190678
+            ],
+            "max_orientation_error_deg": 0.0004390057265719901,
+            "max_knot_step_deg": 0.6929909931894938,
+            "min_joint_margin_deg": 0.46013655085293687,
+            "occurrences": 17,
+            "samples": 119,
+            "spans_s": [
+              0.199767
+            ],
+            "command_error_xyz_mm": [
+              0.00043836965588184285,
+              8.854232180510735e-05,
+              0.0016320550443822412
+            ],
+            "command_orientation_error_deg": 0.000429250355714947,
+            "joint_margin_rad": 0.00803089782115407
+          },
+          "right C4→A4": {
+            "source": "C4",
+            "target": "A4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -55.0,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -167.5,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 24,
+            "fk_samples": 185,
+            "max_error_xyz_mm": [
+              0.0011071596087504076,
+              0.0005786315722673407,
+              0.004721225205258861
+            ],
+            "max_orientation_error_deg": 0.0013052722034216672,
+            "max_knot_step_deg": 0.7120216077644418,
+            "min_joint_margin_deg": 4.008370732689902,
+            "occurrences": 18,
+            "samples": 1836,
+            "spans_s": [
+              4.0
+            ],
+            "command_error_xyz_mm": [
+              0.0010409077086137586,
+              0.000574126782936446,
+              0.004524133252061802
+            ],
+            "command_orientation_error_deg": 0.001244399032925223,
+            "joint_margin_rad": 0.06995926692601628
+          },
+          "right A4→C4": {
+            "source": "A4",
+            "target": "C4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -167.5,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -55.0,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 24,
+            "fk_samples": 185,
+            "max_error_xyz_mm": [
+              0.0011074969972071358,
+              0.0005786797464679694,
+              0.00472072933337131
+            ],
+            "max_orientation_error_deg": 0.0013050007684329147,
+            "max_knot_step_deg": 0.7126653530937155,
+            "min_joint_margin_deg": 4.008370732689902,
+            "occurrences": 1,
+            "samples": 8,
+            "spans_s": [
+              0.257794
+            ],
+            "command_error_xyz_mm": [
+              0.00014419298625512056,
+              0.00027264710030294736,
+              0.0008467412179982148
+            ],
+            "command_orientation_error_deg": 0.00023617916163928986,
+            "joint_margin_rad": 0.06995926692601628
+          },
+          "right A4→D4": {
+            "source": "A4",
+            "target": "D4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -167.5,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -77.5,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 19,
+            "fk_samples": 145,
+            "max_error_xyz_mm": [
+              0.0009468408048576293,
+              0.0005959755813194079,
+              0.004074130575276058
+            ],
+            "max_orientation_error_deg": 0.0011118335942759076,
+            "max_knot_step_deg": 0.7123063412754662,
+            "min_joint_margin_deg": 7.292467838944133,
+            "occurrences": 17,
+            "samples": 119,
+            "spans_s": [
+              0.203958
+            ],
+            "command_error_xyz_mm": [
+              0.0003779415633573535,
+              0.00045995592626013604,
+              0.0021217801650834645
+            ],
+            "command_orientation_error_deg": 0.0005676817953001773,
+            "joint_margin_rad": 0.12727757438537068
+          },
+          "right D4→C4": {
+            "source": "D4",
+            "target": "C4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -77.5,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -55.0,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              3.4586323437224564e-05,
+              0.00010445201002085014,
+              0.0001836614663943692
+            ],
+            "max_orientation_error_deg": 7.945142504721018e-05,
+            "max_knot_step_deg": 0.6620126702089009,
+            "min_joint_margin_deg": 4.008370732689902,
+            "occurrences": 17,
+            "samples": 85,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              1.6976705580873386e-05,
+              0.00010410147652351043,
+              0.00016814842388157558
+            ],
+            "command_orientation_error_deg": 7.676369965777437e-05,
+            "joint_margin_rad": 0.06995926692601628
+          },
+          "right C4→D4": {
+            "source": "C4",
+            "target": "D4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -55.0,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -77.5,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              3.4391387316645705e-05,
+              0.00010384682246922239,
+              0.0001817456865467193
+            ],
+            "max_orientation_error_deg": 7.979929560716075e-05,
+            "max_knot_step_deg": 0.6619951678491527,
+            "min_joint_margin_deg": 4.008370732689902,
+            "occurrences": 1,
+            "samples": 5,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              2.007008396276433e-05,
+              0.00010290536900470215,
+              0.00014969257807706526
+            ],
+            "command_orientation_error_deg": 6.61991222560464e-05,
+            "joint_margin_rad": 0.06995926692601628
+          }
+        },
+        "min_simultaneous_wrist_distance_mm": 111.21247220996236
+      }
+    },
+    "jin-full": {
+      "score": "槿（60 BPM 完整钢琴版）.txt",
+      "score_sha256": "da16b0c39af9a8a3fda2d02910920c7dff78af0a616cf1f150a230e541fffc5c",
+      "source": {
+        "arm_moves": {
+          "right": 26,
+          "left": 29
+        },
+        "finger_codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "7",
+          "8",
+          "9",
+          "x"
+        ],
+        "source_first_press_us": 4000000,
+        "source_leading_rest_us": 0,
+        "score_duration_from_first_press_us": 308000000
+      },
+      "source_notes": 1469,
+      "played_notes": 1469,
+      "speed": 1.0,
+      "first_wrist_targets": {
+        "left": {
+          "note": "A3",
+          "physical_key": 13,
+          "xyz_mm": [
+            250.19,
+            56.1,
+            -175.0
+          ],
+          "joints_deg": [
+            12.241551681475215,
+            9.539849010935516,
+            15.60628898927838,
+            85.49995286038278,
+            -1.4803991063706587,
+            -0.5913992397224,
+            5.85366635220545
+          ]
+        },
+        "right": {
+          "note": "C4",
+          "physical_key": 15,
+          "xyz_mm": [
+            250.25,
+            -55.0,
+            -170.0
+          ],
+          "joints_deg": [
+            13.755877191226974,
+            5.991614829098551,
+            -19.940344545974952,
+            86.39544530208481,
+            -6.456706315346814,
+            -20.030547439248725,
+            -0.3889270596376726
+          ]
+        }
+      },
+      "wait_s": 2.0,
+      "prepare_s": 5.25,
+      "pause_times_us": [
+        3000000,
+        7000000,
+        19000000,
+        95250000,
+        147000000,
+        159500000,
+        191250000,
+        191250000,
+        191250000,
+        191250000,
+        268000000,
+        268000000,
+        268000000,
+        268000000,
+        272000000,
+        276000000,
+        284000000,
+        284000000,
+        284000000,
+        284000000,
+        288000000,
+        292000000,
+        295000000,
+        299000000
+      ],
+      "first_attack": {
+        "time_us": 5250000,
+        "notes": [
+          {
+            "side": "left",
+            "midi": 53,
+            "note": "F3"
+          },
+          {
+            "side": "left",
+            "midi": 57,
+            "note": "A3"
+          },
+          {
+            "side": "right",
+            "midi": 60,
+            "note": "C4"
+          },
+          {
+            "side": "right",
+            "midi": 64,
+            "note": "E4"
+          }
+        ]
+      },
+      "expected_first_attack": {
+        "time_us": 5250000,
+        "notes": [
+          {
+            "side": "left",
+            "midi": 53,
+            "note": "F3"
+          },
+          {
+            "side": "left",
+            "midi": 57,
+            "note": "A3"
+          },
+          {
+            "side": "right",
+            "midi": 60,
+            "note": "C4"
+          },
+          {
+            "side": "right",
+            "midi": 64,
+            "note": "E4"
+          }
+        ]
+      },
+      "controller_matches": true,
+      "notes_at_unreachable_index_keys": [],
+      "skipped_notes": [],
+      "scheduled_replay": {
+        "wrist_moves": {
+          "left": 30,
+          "right": 24
+        },
+        "overlapping_notes": 885,
+        "same_hand_moves_during_hold": 0,
+        "opposite_hand_moves_during_hold": 61,
+        "incidents": [],
+        "wrong_notes": [],
+        "missing_notes": [],
+        "extra_notes": [],
+        "release_mismatches": []
+      },
+      "controller_tick_replay": {
+        "wrist_moves": {
+          "left": 30,
+          "right": 24
+        },
+        "overlapping_notes": 885,
+        "same_hand_moves_during_hold": 0,
+        "opposite_hand_moves_during_hold": 61,
+        "incidents": [],
+        "wrong_notes": [],
+        "missing_notes": [],
+        "extra_notes": [],
+        "release_mismatches": []
+      },
+      "mujoco_contacts": null,
+      "fixed_xz": {
+        "passed": true,
+        "samples": 680,
+        "missing_transfers": [],
+        "cases": {
+          "left A3→G3": {
+            "source": "A3",
+            "target": "G3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              56.1,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              78.6,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              3.337477031095659e-05,
+              0.00011082179312182916,
+              0.00015542693435577348
+            ],
+            "max_orientation_error_deg": 6.310998696625175e-05,
+            "max_knot_step_deg": 0.6215796578697179,
+            "min_joint_margin_deg": 0.46013655085293687,
+            "occurrences": 1,
+            "samples": 5,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              2.336966207394653e-05,
+              0.00011119645222379404,
+              0.00013810356577437233
+            ],
+            "command_orientation_error_deg": 6.33405686147655e-05,
+            "joint_margin_rad": 0.00803089782115407
+          },
+          "left G3→B3": {
+            "source": "G3",
+            "target": "B3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              78.6,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              33.6,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 10,
+            "fk_samples": 73,
+            "max_error_xyz_mm": [
+              0.00016066716392515445,
+              5.977964302417149e-05,
+              7.931771588687297e-05
+            ],
+            "max_orientation_error_deg": 0.00015488875265002995,
+            "max_knot_step_deg": 0.9610949145761233,
+            "min_joint_margin_deg": 3.6684751784824756e-07,
+            "occurrences": 1,
+            "samples": 5,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              7.491293820294231e-05,
+              2.780723565365406e-05,
+              4.165515073850656e-05
+            ],
+            "command_orientation_error_deg": 5.0509930079323386e-05,
+            "joint_margin_rad": 6.402697039220584e-09
+          },
+          "left B3→A3": {
+            "source": "B3",
+            "target": "A3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              33.6,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              56.1,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              0.00021148138444004871,
+              0.00020621368827278275,
+              0.00025818976396863036
+            ],
+            "max_orientation_error_deg": 7.038326837873804e-05,
+            "max_knot_step_deg": 1.1533843231449932,
+            "min_joint_margin_deg": 3.6684751784824756e-07,
+            "occurrences": 5,
+            "samples": 22,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              0.0002041475466683096,
+              0.00015011985229307356,
+              0.0002461907870383584
+            ],
+            "command_orientation_error_deg": 5.372672127139037e-05,
+            "joint_margin_rad": 6.402697039220584e-09
+          },
+          "left A3→B3": {
+            "source": "A3",
+            "target": "B3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              56.1,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              33.6,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              0.00021098456667800747,
+              0.00019296974243587783,
+              0.00024946467510744696
+            ],
+            "max_orientation_error_deg": 6.99677791026038e-05,
+            "max_knot_step_deg": 1.1529365188675342,
+            "min_joint_margin_deg": 3.6684751784824756e-07,
+            "occurrences": 4,
+            "samples": 20,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              0.00017745654747614026,
+              0.0001450848392821058,
+              0.00021821829957957561
+            ],
+            "command_orientation_error_deg": 5.464151336010253e-05,
+            "joint_margin_rad": 6.402697039220584e-09
+          },
+          "left A3→F3": {
+            "source": "A3",
+            "target": "F3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              56.1,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              101.1,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 10,
+            "fk_samples": 73,
+            "max_error_xyz_mm": [
+              7.985172015878561e-05,
+              0.00015429028798052968,
+              0.00031088210354823786
+            ],
+            "max_orientation_error_deg": 9.855077800649862e-05,
+            "max_knot_step_deg": 0.691434563832377,
+            "min_joint_margin_deg": 0.46013655085293687,
+            "occurrences": 4,
+            "samples": 20,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              4.146736867483014e-05,
+              5.137225238627252e-05,
+              0.00013956498031575393
+            ],
+            "command_orientation_error_deg": 3.795213526971423e-05,
+            "joint_margin_rad": 0.00803089782115407
+          },
+          "left F3→G3": {
+            "source": "F3",
+            "target": "G3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              101.1,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              78.6,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              6.051719128663535e-05,
+              0.00011422116800474669,
+              0.0002378275649164152
+            ],
+            "max_orientation_error_deg": 7.411620775888677e-05,
+            "max_knot_step_deg": 0.6142935535726076,
+            "min_joint_margin_deg": 3.5494849001894173,
+            "occurrences": 4,
+            "samples": 20,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              4.124739373878583e-05,
+              0.00011376352297531866,
+              0.00021507980844148733
+            ],
+            "command_orientation_error_deg": 7.370198219640792e-05,
+            "joint_margin_rad": 0.06195019825812763
+          },
+          "left G3→D3": {
+            "source": "G3",
+            "target": "D3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              78.6,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              146.1,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 15,
+            "fk_samples": 113,
+            "max_error_xyz_mm": [
+              0.00040485806732704077,
+              0.00013695559611903718,
+              0.0015088516344690106
+            ],
+            "max_orientation_error_deg": 0.00039813324414658067,
+            "max_knot_step_deg": 0.6653466562975133,
+            "min_joint_margin_deg": 3.5494849001894173,
+            "occurrences": 1,
+            "samples": 6,
+            "spans_s": [
+              0.14928
+            ],
+            "command_error_xyz_mm": [
+              0.00012178799460116352,
+              9.206310105014381e-05,
+              0.0004768571261593024
+            ],
+            "command_orientation_error_deg": 0.0001338002504581764,
+            "joint_margin_rad": 0.06195019825812763
+          },
+          "left D3→A3": {
+            "source": "D3",
+            "target": "A3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              146.1,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              56.1,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 19,
+            "fk_samples": 145,
+            "max_error_xyz_mm": [
+              0.0004452875746778773,
+              0.00015336040143409946,
+              0.0016648179140190678
+            ],
+            "max_orientation_error_deg": 0.0004390057265719901,
+            "max_knot_step_deg": 0.6929909931894938,
+            "min_joint_margin_deg": 0.46013655085293687,
+            "occurrences": 3,
+            "samples": 21,
+            "spans_s": [
+              0.199767
+            ],
+            "command_error_xyz_mm": [
+              0.00043836965588184285,
+              0.00015158986727215051,
+              0.0016320550443822412
+            ],
+            "command_orientation_error_deg": 0.000429250355714947,
+            "joint_margin_rad": 0.00803089782115407
+          },
+          "left G3→A3": {
+            "source": "G3",
+            "target": "A3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              78.6,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              56.1,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              3.359036230676793e-05,
+              0.00011198326534156422,
+              0.00015477173224098806
+            ],
+            "max_orientation_error_deg": 6.301751807121513e-05,
+            "max_knot_step_deg": 0.6215548984339766,
+            "min_joint_margin_deg": 0.46013655085293687,
+            "occurrences": 3,
+            "samples": 15,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              2.4293488024795806e-05,
+              0.00011238105817312771,
+              0.000142883932511495
+            ],
+            "command_orientation_error_deg": 6.313308302812877e-05,
+            "joint_margin_rad": 0.00803089782115407
+          },
+          "left A3→D3": {
+            "source": "A3",
+            "target": "D3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              56.1,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              146.1,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 19,
+            "fk_samples": 145,
+            "max_error_xyz_mm": [
+              0.0004459794534454886,
+              0.00015178453018194205,
+              0.0016638768151437944
+            ],
+            "max_orientation_error_deg": 0.00043914849860441854,
+            "max_knot_step_deg": 0.693433247938252,
+            "min_joint_margin_deg": 0.46013655085293687,
+            "occurrences": 3,
+            "samples": 21,
+            "spans_s": [
+              0.199772
+            ],
+            "command_error_xyz_mm": [
+              0.0002186530423102795,
+              0.0001508015861872991,
+              0.000860417316459916
+            ],
+            "command_orientation_error_deg": 0.00022800072779302145,
+            "joint_margin_rad": 0.00803089782115407
+          },
+          "left D3→B3": {
+            "source": "D3",
+            "target": "B3",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              146.1,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              33.6,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 24,
+            "fk_samples": 185,
+            "max_error_xyz_mm": [
+              0.000494659844122225,
+              9.78269841027668e-05,
+              0.0014628785486650031
+            ],
+            "max_orientation_error_deg": 0.000407671328523197,
+            "max_knot_step_deg": 0.7795132682742765,
+            "min_joint_margin_deg": 3.6684751784824756e-07,
+            "occurrences": 1,
+            "samples": 7,
+            "spans_s": [
+              0.207212
+            ],
+            "command_error_xyz_mm": [
+              0.0003548908879906776,
+              4.434605724412677e-05,
+              0.0010765801739580638
+            ],
+            "command_orientation_error_deg": 0.000296381222143251,
+            "joint_margin_rad": 6.402697039220584e-09
+          },
+          "right C4→D4": {
+            "source": "C4",
+            "target": "D4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -55.0,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -77.5,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              3.4391387316645705e-05,
+              0.00010384682246922239,
+              0.0001817456865467193
+            ],
+            "max_orientation_error_deg": 7.979929560716075e-05,
+            "max_knot_step_deg": 0.6619951678491527,
+            "min_joint_margin_deg": 4.008370732689902,
+            "occurrences": 7,
+            "samples": 35,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              1.274897078928916e-05,
+              0.00010347992085257829,
+              0.00016631587700999262
+            ],
+            "command_orientation_error_deg": 7.70669648373877e-05,
+            "joint_margin_rad": 0.06995926692601628
+          },
+          "right D4→C4": {
+            "source": "D4",
+            "target": "C4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -77.5,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -55.0,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              3.4586323437224564e-05,
+              0.00010445201002085014,
+              0.0001836614663943692
+            ],
+            "max_orientation_error_deg": 7.945142504721018e-05,
+            "max_knot_step_deg": 0.6620126702089009,
+            "min_joint_margin_deg": 4.008370732689902,
+            "occurrences": 9,
+            "samples": 45,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              1.6976705637716805e-05,
+              0.00010410147122286162,
+              0.00016814842399526242
+            ],
+            "command_orientation_error_deg": 7.670670395656812e-05,
+            "joint_margin_rad": 0.06995926692601628
+          },
+          "right C4→A4": {
+            "source": "C4",
+            "target": "A4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -55.0,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -167.5,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 24,
+            "fk_samples": 185,
+            "max_error_xyz_mm": [
+              0.0011071596087504076,
+              0.0005786315722673407,
+              0.004721225205258861
+            ],
+            "max_orientation_error_deg": 0.0013052722034216672,
+            "max_knot_step_deg": 0.7120216077644418,
+            "min_joint_margin_deg": 4.008370732689902,
+            "occurrences": 4,
+            "samples": 408,
+            "spans_s": [
+              4.0
+            ],
+            "command_error_xyz_mm": [
+              0.0011005509520600754,
+              0.0005825631150457866,
+              0.004713697260342542
+            ],
+            "command_orientation_error_deg": 0.0013016495362473456,
+            "joint_margin_rad": 0.06995926692601628
+          },
+          "right A4→C4": {
+            "source": "A4",
+            "target": "C4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -167.5,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -55.0,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 24,
+            "fk_samples": 185,
+            "max_error_xyz_mm": [
+              0.0011074969972071358,
+              0.0005786797464679694,
+              0.00472072933337131
+            ],
+            "max_orientation_error_deg": 0.0013050007684329147,
+            "max_knot_step_deg": 0.7126653530937155,
+            "min_joint_margin_deg": 4.008370732689902,
+            "occurrences": 2,
+            "samples": 16,
+            "spans_s": [
+              0.257794
+            ],
+            "command_error_xyz_mm": [
+              0.00040380347147106477,
+              0.0004200675453205349,
+              0.001971837647801067
+            ],
+            "command_orientation_error_deg": 0.0005499760397547023,
+            "joint_margin_rad": 0.06995926692601628
+          },
+          "right A4→D4": {
+            "source": "A4",
+            "target": "D4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -167.5,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -77.5,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 19,
+            "fk_samples": 145,
+            "max_error_xyz_mm": [
+              0.0009468408048576293,
+              0.0005959755813194079,
+              0.004074130575276058
+            ],
+            "max_orientation_error_deg": 0.0011118335942759076,
+            "max_knot_step_deg": 0.7123063412754662,
+            "min_joint_margin_deg": 7.292467838944133,
+            "occurrences": 2,
+            "samples": 14,
+            "spans_s": [
+              0.203958
+            ],
+            "command_error_xyz_mm": [
+              0.0003779415633573535,
+              0.0004443699969556292,
+              0.0021217801650834645
+            ],
+            "command_orientation_error_deg": 0.0005674300665061113,
+            "joint_margin_rad": 0.12727757438537068
+          }
+        },
+        "min_simultaneous_wrist_distance_mm": 88.74101590248557
+      }
+    },
+    "little-apple": {
+      "score": "小苹果.txt",
+      "score_sha256": "f5ce6be74966d8510527dbc48525469cc8ca8406879c9ce69fd46c0ae69ea94d",
+      "source": {
+        "arm_moves": {
+          "left": 7,
+          "right": 28
+        },
+        "finger_codes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "7",
+          "8",
+          "9",
+          "x"
+        ],
+        "source_first_press_us": 6000000,
+        "source_leading_rest_us": 0,
+        "score_duration_from_first_press_us": 63904297
+      },
+      "source_notes": 259,
+      "played_notes": 259,
+      "speed": 0.8,
+      "first_wrist_targets": {
+        "left": {
+          "note": "A2",
+          "physical_key": 6,
+          "xyz_mm": [
+            250.19,
+            213.6,
+            -175.0
+          ],
+          "joints_deg": [
+            10.167589499436586,
+            -11.703776737174262,
+            -4.230199542158766,
+            88.8562463468245,
+            -22.30173389489241,
+            19.630421297291036,
+            2.498548298631191
+          ]
+        },
+        "right": {
+          "note": "G4",
+          "physical_key": 19,
+          "xyz_mm": [
+            250.25,
+            -145.0,
+            -170.0
+          ],
+          "joints_deg": [
+            10.953521437983381,
+            -6.719320258744634,
+            -8.670355684309138,
+            92.09531329654132,
+            5.1530468914866985,
+            -8.70177113939661,
+            -0.04164117541980171
+          ]
+        }
+      },
+      "wait_s": 2.0,
+      "prepare_s": 8.25,
+      "pause_times_us": [],
+      "first_attack": {
+        "time_us": 8250000,
+        "notes": [
+          {
+            "side": "left",
+            "midi": 45,
+            "note": "A2"
+          },
+          {
+            "side": "right",
+            "midi": 72,
+            "note": "C5"
+          }
+        ]
+      },
+      "expected_first_attack": {
+        "time_us": 8250000,
+        "notes": [
+          {
+            "side": "left",
+            "midi": 45,
+            "note": "A2"
+          },
+          {
+            "side": "right",
+            "midi": 72,
+            "note": "C5"
+          }
+        ]
+      },
+      "controller_matches": true,
+      "notes_at_unreachable_index_keys": [],
+      "skipped_notes": [],
+      "scheduled_replay": {
+        "wrist_moves": {
+          "left": 7,
+          "right": 33
+        },
+        "overlapping_notes": 4,
+        "same_hand_moves_during_hold": 0,
+        "opposite_hand_moves_during_hold": 0,
+        "incidents": [],
+        "wrong_notes": [],
+        "missing_notes": [],
+        "extra_notes": [],
+        "release_mismatches": []
+      },
+      "controller_tick_replay": {
+        "wrist_moves": {
+          "left": 7,
+          "right": 33
+        },
+        "overlapping_notes": 4,
+        "same_hand_moves_during_hold": 0,
+        "opposite_hand_moves_during_hold": 0,
+        "incidents": [],
+        "wrong_notes": [],
+        "missing_notes": [],
+        "extra_notes": [],
+        "release_mismatches": []
+      },
+      "mujoco_contacts": null,
+      "fixed_xz": {
+        "passed": true,
+        "samples": 350,
+        "missing_transfers": [],
+        "cases": {
+          "left A3→A2": {
+            "source": "A3",
+            "target": "A2",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              56.1,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              213.6,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 33,
+            "fk_samples": 257,
+            "max_error_xyz_mm": [
+              0.0022280992078833606,
+              0.0006952796971404496,
+              0.011347861344205512
+            ],
+            "max_orientation_error_deg": 0.0030750115462311947,
+            "max_knot_step_deg": 0.6851302992284553,
+            "min_joint_margin_deg": 0.46013655085293687,
+            "occurrences": 1,
+            "samples": 77,
+            "spans_s": [
+              3.0
+            ],
+            "command_error_xyz_mm": [
+              0.0021403191582010095,
+              0.0006123636350707784,
+              0.010560016789156634
+            ],
+            "command_orientation_error_deg": 0.0028547800882166826,
+            "joint_margin_rad": 0.00803089782115407
+          },
+          "left A2→B2": {
+            "source": "A2",
+            "target": "B2",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              213.6,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              191.1,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              0.00025501500337554717,
+              0.00015562168795213438,
+              9.849625587321498e-05
+            ],
+            "max_orientation_error_deg": 0.0003264632156002779,
+            "max_knot_step_deg": 0.6075828927130693,
+            "min_joint_margin_deg": 18.69077973341521,
+            "occurrences": 1,
+            "samples": 5,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              0.0002467548564197841,
+              0.00012025423416162084,
+              3.7407232809982816e-05
+            ],
+            "command_orientation_error_deg": 0.00013265125954274422,
+            "joint_margin_rad": 0.32621564611312337
+          },
+          "left B2→A2": {
+            "source": "B2",
+            "target": "A2",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              191.1,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              213.6,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              0.0002537961661630561,
+              0.00015667599899416018,
+              9.941492180587375e-05
+            ],
+            "max_orientation_error_deg": 0.00032684703282590997,
+            "max_knot_step_deg": 0.6075487417672192,
+            "min_joint_margin_deg": 18.69077973341521,
+            "occurrences": 1,
+            "samples": 5,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              0.00011365105780214435,
+              0.0001531127679470501,
+              9.244538784969336e-05
+            ],
+            "command_orientation_error_deg": 0.00022148145640037216,
+            "joint_margin_rad": 0.32621564611312337
+          },
+          "left A2→G2": {
+            "source": "A2",
+            "target": "G2",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              213.6,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              236.1,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              0.00010052823859041382,
+              0.00014647793713606916,
+              9.259369210212753e-05
+            ],
+            "max_orientation_error_deg": 8.875961568797533e-05,
+            "max_knot_step_deg": 0.6217691956191858,
+            "min_joint_margin_deg": 21.703762298962715,
+            "occurrences": 2,
+            "samples": 10,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              9.959391454117394e-05,
+              0.00011446368105794136,
+              8.174367087576684e-05
+            ],
+            "command_orientation_error_deg": 7.62683218871995e-05,
+            "joint_margin_rad": 0.37880211218711324
+          },
+          "left G2→A2": {
+            "source": "G2",
+            "target": "A2",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.19,
+              236.1,
+              -175.0
+            ],
+            "target_xyz_mm": [
+              250.19,
+              213.6,
+              -175.0
+            ],
+            "quaternion_wxyz": [
+              0.6033193171311009,
+              -0.15543180248534147,
+              -0.7812139984813685,
+              -0.03938838571675839
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              0.00010038282107416308,
+              0.00014633588733659053,
+              9.309498963716578e-05
+            ],
+            "max_orientation_error_deg": 8.925099948886361e-05,
+            "max_knot_step_deg": 0.6218152993960834,
+            "min_joint_margin_deg": 21.703762298962715,
+            "occurrences": 2,
+            "samples": 10,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              7.274167543869225e-05,
+              0.0001465088595011821,
+              8.795412824724735e-05
+            ],
+            "command_orientation_error_deg": 8.748576518414102e-05,
+            "joint_margin_rad": 0.37880211218711324
+          },
+          "right C4→G4": {
+            "source": "C4",
+            "target": "G4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -55.0,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -145.0,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 19,
+            "fk_samples": 145,
+            "max_error_xyz_mm": [
+              0.0004072113253528187,
+              0.00013602772528997775,
+              0.001554623104283337
+            ],
+            "max_orientation_error_deg": 0.0008453307682066224,
+            "max_knot_step_deg": 0.7299687835822964,
+            "min_joint_margin_deg": 4.008370732689902,
+            "occurrences": 1,
+            "samples": 77,
+            "spans_s": [
+              3.0
+            ],
+            "command_error_xyz_mm": [
+              0.00040130939331106674,
+              0.00013591112677602268,
+              0.0015340020709686542
+            ],
+            "command_orientation_error_deg": 0.0008336416565048068,
+            "joint_margin_rad": 0.06995926692601628
+          },
+          "right G4→B4": {
+            "source": "G4",
+            "target": "B4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -145.0,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -190.0,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 10,
+            "fk_samples": 73,
+            "max_error_xyz_mm": [
+              0.00315120832675575,
+              0.0018420313880653794,
+              0.01375727525501702
+            ],
+            "max_orientation_error_deg": 0.0037773983602130442,
+            "max_knot_step_deg": 0.6898657547573898,
+            "min_joint_margin_deg": 16.719305820533087,
+            "occurrences": 3,
+            "samples": 15,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              0.0018455649742179503,
+              0.0008708064416396155,
+              0.007699394612046717
+            ],
+            "command_orientation_error_deg": 0.002134834327224901,
+            "joint_margin_rad": 0.29180693521615453
+          },
+          "right B4→G4": {
+            "source": "B4",
+            "target": "G4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -190.0,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -145.0,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 10,
+            "fk_samples": 73,
+            "max_error_xyz_mm": [
+              0.0031517240863081497,
+              0.0018426624708922645,
+              0.013756516070088765
+            ],
+            "max_orientation_error_deg": 0.0037772845054353504,
+            "max_knot_step_deg": 0.6898738656070291,
+            "min_joint_margin_deg": 16.719305820533087,
+            "occurrences": 3,
+            "samples": 15,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              0.002945379464307507,
+              0.0017783550139256477,
+              0.012994269434045691
+            ],
+            "command_orientation_error_deg": 0.003559892531557047,
+            "joint_margin_rad": 0.29180693521615453
+          },
+          "right G4→A4": {
+            "source": "G4",
+            "target": "A4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -145.0,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -167.5,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              0.0018075332756950502,
+              0.0010397267016912792,
+              0.00787946798811845
+            ],
+            "max_orientation_error_deg": 0.002163370099597977,
+            "max_knot_step_deg": 0.623127122603549,
+            "min_joint_margin_deg": 16.719305820533087,
+            "occurrences": 1,
+            "samples": 5,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              0.0008048442280710333,
+              0.00029296542797396796,
+              0.0033309897747528794
+            ],
+            "command_orientation_error_deg": 0.000928306008653088,
+            "joint_margin_rad": 0.29180693521615453
+          },
+          "right A4→G4": {
+            "source": "A4",
+            "target": "G4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -167.5,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -145.0,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              0.001807166769253854,
+              0.0010400743847753802,
+              0.00788000901934538
+            ],
+            "max_orientation_error_deg": 0.002163512958130572,
+            "max_knot_step_deg": 0.6231241343957871,
+            "min_joint_margin_deg": 16.719305820533087,
+            "occurrences": 3,
+            "samples": 15,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              0.0017378632340125932,
+              0.0009628524781817305,
+              0.007479993328871615
+            ],
+            "command_orientation_error_deg": 0.002060018343812844,
+            "joint_margin_rad": 0.29180693521615453
+          },
+          "right B4→A4": {
+            "source": "B4",
+            "target": "A4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -190.0,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -167.5,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              8.7305123997794e-05,
+              0.00023079434600958848,
+              0.0008656346871873666
+            ],
+            "max_orientation_error_deg": 0.0002296000370882763,
+            "max_knot_step_deg": 0.617037582071661,
+            "min_joint_margin_deg": 19.73268240261834,
+            "occurrences": 6,
+            "samples": 30,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              3.350509706478988e-05,
+              0.00015631405381100194,
+              0.0003951013840151063
+            ],
+            "command_orientation_error_deg": 0.00010258082365574864,
+            "joint_margin_rad": 0.34440027817603536
+          },
+          "right A4→B4": {
+            "source": "A4",
+            "target": "B4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -167.5,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -190.0,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              8.701856938841956e-05,
+              0.0002323635424090753,
+              0.0008658920905020295
+            ],
+            "max_orientation_error_deg": 0.00022958733761996886,
+            "max_knot_step_deg": 0.6170384358453057,
+            "min_joint_margin_deg": 19.73268240261834,
+            "occurrences": 4,
+            "samples": 20,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              8.457455805910286e-05,
+              0.00022936237908766088,
+              0.0008162908740416697
+            ],
+            "command_orientation_error_deg": 0.00021447229033327048,
+            "joint_margin_rad": 0.34440027817603536
+          },
+          "right B4→D5": {
+            "source": "B4",
+            "target": "D5",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -190.0,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -235.0,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 10,
+            "fk_samples": 73,
+            "max_error_xyz_mm": [
+              0.002782740460418154,
+              0.0002921377257791846,
+              0.004119242075944385
+            ],
+            "max_orientation_error_deg": 0.0009434643052000916,
+            "max_knot_step_deg": 0.7254190238214218,
+            "min_joint_margin_deg": 22.68924333675331,
+            "occurrences": 2,
+            "samples": 10,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              0.0004500716057407317,
+              0.00014361399431095379,
+              0.0004999549495039446
+            ],
+            "command_orientation_error_deg": 0.00022051173442490048,
+            "joint_margin_rad": 0.3960020010125298
+          },
+          "right D5→B4": {
+            "source": "D5",
+            "target": "B4",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -235.0,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -190.0,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 10,
+            "fk_samples": 73,
+            "max_error_xyz_mm": [
+              0.0027811732437896808,
+              0.0002927893843889251,
+              0.004117982985349045
+            ],
+            "max_orientation_error_deg": 0.000942924869589189,
+            "max_knot_step_deg": 0.7255402596791894,
+            "min_joint_margin_deg": 22.68924333675331,
+            "occurrences": 4,
+            "samples": 20,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              0.0014488162663610638,
+              0.00028614268384785646,
+              0.0021151035472257718
+            ],
+            "command_orientation_error_deg": 0.0004861024566827906,
+            "joint_margin_rad": 0.3960020010125298
+          },
+          "right G4→E5": {
+            "source": "G4",
+            "target": "E5",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -145.0,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -257.5,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 24,
+            "fk_samples": 185,
+            "max_error_xyz_mm": [
+              0.0028239737083595173,
+              0.001653161397086933,
+              0.012309469920950278
+            ],
+            "max_orientation_error_deg": 0.003380418398327824,
+            "max_knot_step_deg": 0.6995586469632841,
+            "min_joint_margin_deg": 16.719305820533087,
+            "occurrences": 2,
+            "samples": 16,
+            "spans_s": [
+              0.25038
+            ],
+            "command_error_xyz_mm": [
+              0.0008447672627767133,
+              0.0003082806777285896,
+              0.003541151656747843
+            ],
+            "command_orientation_error_deg": 0.0009867200581393913,
+            "joint_margin_rad": 0.29180693521615453
+          },
+          "right E5→D5": {
+            "source": "E5",
+            "target": "D5",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -257.5,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -235.0,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              0.0007997558579972974,
+              0.0002763961252014724,
+              0.0007241776232831398
+            ],
+            "max_orientation_error_deg": 0.0003778852697669485,
+            "max_knot_step_deg": 0.6254203586173807,
+            "min_joint_margin_deg": 29.01249672034136,
+            "occurrences": 2,
+            "samples": 10,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              0.0007997558579972974,
+              0.0002637015975324175,
+              0.0007241776232831398
+            ],
+            "command_orientation_error_deg": 0.0003778852697669485,
+            "joint_margin_rad": 0.5063635919940133
+          },
+          "right D5→C5": {
+            "source": "D5",
+            "target": "C5",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -235.0,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -212.5,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              0.0013152570050465329,
+              0.00021900370515481882,
+              0.00195460547155335
+            ],
+            "max_orientation_error_deg": 0.00038641912184482464,
+            "max_knot_step_deg": 0.610165771436392,
+            "min_joint_margin_deg": 26.000185220879807,
+            "occurrences": 1,
+            "samples": 5,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              0.0004500716057407317,
+              0.00020620233536305932,
+              0.0007155823178095488
+            ],
+            "command_orientation_error_deg": 0.00022051173442490048,
+            "joint_margin_rad": 0.45378883823272176
+          },
+          "right C5→D5": {
+            "source": "C5",
+            "target": "D5",
+            "frame": "arm_origin",
+            "source_xyz_mm": [
+              250.25,
+              -212.5,
+              -170.0
+            ],
+            "target_xyz_mm": [
+              250.25,
+              -235.0,
+              -170.0
+            ],
+            "quaternion_wxyz": [
+              0.627939717089196,
+              -0.008047419607646532,
+              -0.7781771840909188,
+              0.008198835278700477
+            ],
+            "points_sha256": "8696029fceeb56f75ee6c2dbaf33215c3b298a634ae78803f54605789d869ca4",
+            "knots": 6,
+            "fk_samples": 41,
+            "max_error_xyz_mm": [
+              0.001315342846993417,
+              0.000219665604504371,
+              0.001954103600439794
+            ],
+            "max_orientation_error_deg": 0.0003864455301224461,
+            "max_knot_step_deg": 0.610159368134045,
+            "min_joint_margin_deg": 26.000185220879807,
+            "occurrences": 1,
+            "samples": 5,
+            "spans_s": [
+              0.12
+            ],
+            "command_error_xyz_mm": [
+              0.0007637481385245337,
+              0.00011721608589709831,
+              0.001000106676968926
+            ],
+            "command_orientation_error_deg": 0.00022051173442490048,
+            "joint_margin_rad": 0.45378883823272176
+          }
+        },
+        "min_simultaneous_wrist_distance_mm": 111.21247220996236
+      }
+    }
+  },
+  "failed": []
+}

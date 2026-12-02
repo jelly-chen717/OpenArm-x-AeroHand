@@ -1,0 +1,6 @@
+﻿DRY  1/5 lift_G3_to_+10mm               move  1.50s hold  3.0s
+DRY  2/5 go_1_D3_0.2s                   move  0.20s hold  3.0s
+DRY  3/5 back_1_G3_0.2s                 move  0.20s hold  3.0s
+DRY  4/5 go_2_D3_1s                     move  1.00s hold  3.0s
+DRY  5/5 back_2_G3_1s                   move  1.00s hold  3.0s
+dry run finished; nothing sent to the console

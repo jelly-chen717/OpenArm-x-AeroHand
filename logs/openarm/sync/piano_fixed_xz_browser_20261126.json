@@ -1,0 +1,21 @@
+{
+  "mode": "virtual",
+  "score_speed": {
+    "jin": 0.8,
+    "jin-chords": 1,
+    "little-apple": 0.8
+  },
+  "little_apple": {
+    "presses": 259,
+    "releases": 259,
+    "arrivals": 38,
+    "feedback_wait_s": 3.2503162000211887,
+    "wrist_gate_before_press": true,
+    "arm_samples": 2288,
+    "fixed_xz_transfers": 40,
+    "log": ".sim-temp\\piano_fixed_xz_browser_retry_20261126\\virtual-f7ebad3a6edc47e1add38ae0808bff02.jsonl"
+  },
+  "connected_hands_retained_after_exit": true,
+  "stop_confirmed": true,
+  "page_errors": []
+}

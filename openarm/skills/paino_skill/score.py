@@ -3,6 +3,8 @@ from dataclasses import asdict, dataclass
 from decimal import Decimal, InvalidOperation, localcontext
 import re
 
+from paino_skill.fixed_wrist import uses_fixed_wrist
+
 SEQUENCES = {4: {"left": "1234", "right": "789x"},
              5: {"left": "12345", "right": "6789x"}}
 PHYSICAL = {4: {"left": ("pinky", "ring", "middle", "index"),
@@ -65,7 +67,9 @@ def parse_score(text, *, finger_count):
         except (ValueError, InvalidOperation):
             fail(line, "时间必须有效、精确到整数微秒，移动时间大于 0，等待时间不小于 0")
 
-    for line, raw in enumerate(text.lstrip("\ufeff").splitlines(), 1):
+    lines = text.lstrip("\ufeff").splitlines()
+    split = 25 if uses_fixed_wrist(lines) else 24
+    for line, raw in enumerate(lines, 1):
         source = raw.split("#", 1)[0].strip()
         if not source:
             continue
@@ -79,7 +83,7 @@ def parse_score(text, *, finger_count):
         if match:
             side, index = match[1], int(match[2])
             duration = microseconds(match[3], line, positive=True)
-            lo, hi = (1, 23) if side == "left" else (24, 52)
+            lo, hi = (1, split-1) if side == "left" else (split, 52)
             if not lo <= index <= hi-finger_count+1:
                 fail(line, f"{side} 覆盖范围 {index}–{index+finger_count-1} 超出 {lo}–{hi}")
             if ends[side] > cursor:

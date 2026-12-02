@@ -28,8 +28,13 @@ def section(root, tag):
     return found if found is not None else ET.SubElement(root, tag)
 
 
+def load_scene_config(config=None):
+    path = Path(config) if config else PIANO / "scene.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def scene_xml(config=None):
-    cfg = json.loads((Path(config) if config else PIANO / "scene.json").read_text())
+    cfg = load_scene_config(config)
     width, depth, height = cfg["size_m"]
     pitch, gap = cfg["white_key_pitch_m"], cfg["white_key_gap_m"]
     midis = range(cfg["first_midi"], cfg["first_midi"] + cfg["key_count"])

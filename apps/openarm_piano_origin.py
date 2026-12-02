@@ -101,9 +101,9 @@ def origin_step(anchors=None):
     return PoseStep(label, anchors["right"].deg, anchors["left"].deg, 3.)
 
 
-def position_trial(payload):
+def position_trial(payload, calibration=None):
     side = payload.get("side", "right")
-    points, anchors, digest = load_origin()
+    points, anchors, digest = calibration if calibration is not None else load_origin()
     if side not in SIDES:
         raise ValueError("请选择左手或右手。")
     key = payload.get("key", anchors[side].key)

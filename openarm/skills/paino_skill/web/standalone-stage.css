@@ -1,7 +1,7 @@
 /* The piano occupies the viewport. Controls sit outside its musical space. */
-.key { width: calc(100% / 52); }
-.key.black { width: calc(60% / 52); }
-.hand { width: calc(400% / 52); }
+.key { width: calc(100% / var(--piano-white-keys, 52)); }
+.key.black { width: calc(60% / var(--piano-white-keys, 52)); }
+.hand { width: calc(400% / var(--piano-white-keys, 52)); }
 :root {
   --bg: #080809;
   --surface: #111112;
